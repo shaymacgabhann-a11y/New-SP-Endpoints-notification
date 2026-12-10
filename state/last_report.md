@@ -1,169 +1,43 @@
-# ScalePad developer docs: changes detected 2026-12-10 05:38 UTC
+# ScalePad developer docs: changes detected 2026-12-10 06:46 UTC
 
-Tracking 914 endpoints at https://developer.scalepad.com. **0 added · 0 removed · 13 changed**
+Tracking 914 endpoints at https://developer.scalepad.com. **0 added · 0 removed · 7 changed**
 
-## Changes across many endpoints (21)
-- request/response examples updated - **12 endpoints** (Quoter API ×9, ControlMap API ×3)
-- `200` response field `sections[].line_items[].totals.annual.margin_decimal`: description added - **5 endpoints** (Quoter API)
-- `200` response field `sections[].line_items[].totals.monthly.margin_decimal`: description added - **5 endpoints** (Quoter API)
-- `200` response field `sections[].line_items[].totals.one_time.margin_decimal`: description added - **5 endpoints** (Quoter API)
-- `200` response field `sections[].line_items[].totals.quarterly.margin_decimal`: description added - **5 endpoints** (Quoter API)
-- `200` response field `sections[].line_items[].totals.semi_annual.margin_decimal`: description added - **5 endpoints** (Quoter API)
-- `200` response field `sections[].line_items[].totals.upfront.margin_decimal`: description added - **5 endpoints** (Quoter API)
-- `200` response field `sections[].totals.annual.margin_decimal`: description added - **5 endpoints** (Quoter API)
-- `200` response field `sections[].totals.monthly.margin_decimal`: description added - **5 endpoints** (Quoter API)
-- `200` response field `sections[].totals.one_time.margin_decimal`: description added - **5 endpoints** (Quoter API)
-- `200` response field `sections[].totals.quarterly.margin_decimal`: description added - **5 endpoints** (Quoter API)
-- `200` response field `sections[].totals.semi_annual.margin_decimal`: description added - **5 endpoints** (Quoter API)
-- `200` response field `sections[].totals.upfront.margin_decimal`: description added - **5 endpoints** (Quoter API)
-- `200` response field `totals.annual.margin_decimal`: description added - **5 endpoints** (Quoter API)
-- `200` response field `totals.monthly.margin_decimal`: description added - **5 endpoints** (Quoter API)
-- `200` response field `totals.one_time.margin_decimal`: description added - **5 endpoints** (Quoter API)
-- `200` response field `totals.quarterly.margin_decimal`: description added - **5 endpoints** (Quoter API)
-- `200` response field `totals.semi_annual.margin_decimal`: description added - **5 endpoints** (Quoter API)
-- `200` response field `totals.upfront.margin_decimal`: description added - **5 endpoints** (Quoter API)
-- `200` response field added: `acceptance_enabled`, `acceptance_has_terms`, `acceptance_terms` - **5 endpoints** (Quoter API)
-- `200` response field description reworded: `expired_at`, `sections[].line_items[].options[].values[].margin_decimal`, `sections[].line_items[].unit_margin_decimal`, `sections[].line_items[].unit_margin_percentage`, `template_id` - **5 endpoints** (Quoter API)
+## Changes across many endpoints (1)
+- no longer deprecated - **7 endpoints** (Other)
 
-## Endpoint-specific changes (11)
-### ControlMap API
-- [PATCH /controlmap/v1/clients/{client_id}/governance/{governance_id} - Update Client Governance](https://developer.scalepad.com/reference/patchclientgovernancedocument)
-  - title: “Partially Update Client's Governance” → “Update Client Governance”
-  - request field added: `name`
-  - request field `title`: now nullable, description reworded
-  - request field description reworded: `approver`, `code`, `contributors`, `description`, `status`
-  - responses added: `403`, `409`
-  - `200` response field added: `title`
-  - `200` response field description reworded: `name`
-  - `400` response description reworded
-  - summary: “Partially Update Client's Governance” → “Update Client Governance”
-  - description: “Updates specific fields of a governance.…” → “Updates supplied fields of a governance…” (+14 more edits)
-- [PATCH /controlmap/v1/clients/{client_id}/policies/{policy_id} - Update Client Policy](https://developer.scalepad.com/reference/patchclientpolicy)
-  - title: “Partially Update Client's Policy” → “Update Client Policy”
-  - request field added: `name`
-  - request field `title`: now nullable, description reworded
-  - request field description reworded: `approver`, `code`, `contributors`, `status`
-  - responses added: `403`, `409`
-  - `200` response field added: `title`
-  - `200` response field description reworded: `name`
-  - `400` response description reworded
-  - summary: “Partially Update Client's Policy” → “Update Client Policy”
-  - description: “Updates specific fields of a policy.…” → “Updates supplied fields of a policy.…” (+12 more edits)
-- [PATCH /controlmap/v1/clients/{client_id}/procedures/{procedure_id} - Update Client Procedure](https://developer.scalepad.com/reference/patchclientprocedure)
-  - title: “Partially Update Client's Procedure” → “Update Client Procedure”
-  - request field added: `name`
-  - request field `title`: now nullable, description reworded
-  - request field description reworded: `approver`, `code`, `contributors`, `description`, `status`
-  - responses added: `403`, `409`
-  - `200` response field added: `title`
-  - `200` response field description reworded: `name`
-  - `400` response description reworded
-  - summary: “Partially Update Client's Procedure” → “Update Client Procedure”
-  - description: “Updates specific fields of a procedure…” → “Updates supplied fields of a procedure.…” (+13 more edits)
-
-### Quoter API
-- [GET /v1/quotes - List Quotes](https://developer.scalepad.com/reference/listquotes)
-  - param added: `query:filter[has_client_id]`
-  - `200` response field `data[].upfront_margin_decimal`: now nullable, description reworded
-  - `200` response field description reworded: `data[].annual_margin_decimal`, `data[].monthly_margin_decimal`, `data[].one_time_margin_decimal`, `data[].quarterly_margin_decimal`, `data[].semi_annual_margin_decimal`
-- [POST /v1/quotes - Create Quote](https://developer.scalepad.com/reference/createquote)
-  - request field description reworded: `content_blocks`, `cover_page`, `expired_at`, `template_id`
-  - responses added: `503`
-  - `201` response field added: `acceptance_enabled`, `acceptance_has_terms`, `acceptance_terms`
-  - `201` response field `sections[].line_items[].totals.annual.margin_decimal`: description added
-  - `201` response field `sections[].line_items[].totals.monthly.margin_decimal`: description added
-  - `201` response field `sections[].line_items[].totals.one_time.margin_decimal`: description added
-  - `201` response field `sections[].line_items[].totals.quarterly.margin_decimal`: description added
-  - `201` response field `sections[].line_items[].totals.semi_annual.margin_decimal`: description added
-  - `201` response field `sections[].line_items[].totals.upfront.margin_decimal`: description added
-  - `201` response field `sections[].totals.annual.margin_decimal`: description added
-  - `201` response field `sections[].totals.monthly.margin_decimal`: description added
-  - `201` response field `sections[].totals.one_time.margin_decimal`: description added
-  - `201` response field `sections[].totals.quarterly.margin_decimal`: description added
-  - `201` response field `sections[].totals.semi_annual.margin_decimal`: description added
-  - `201` response field `sections[].totals.upfront.margin_decimal`: description added
-  - `201` response field `totals.annual.margin_decimal`: description added
-  - `201` response field `totals.monthly.margin_decimal`: description added
-  - `201` response field `totals.one_time.margin_decimal`: description added
-  - `201` response field `totals.quarterly.margin_decimal`: description added
-  - `201` response field `totals.semi_annual.margin_decimal`: description added
-  - `201` response field `totals.upfront.margin_decimal`: description added
-  - `201` response field description reworded: `expired_at`, `sections[].line_items[].options[].values[].margin_decimal`, `sections[].line_items[].unit_margin_decimal`, `sections[].line_items[].unit_margin_percentage`, `template_id`
-  - `201` response description reworded
-- [PATCH /v1/quotes/{quote_id} - Patch Quote](https://developer.scalepad.com/reference/patchquote)
-  - request field added: `acceptance_enabled`, `acceptance_has_terms`, `acceptance_terms`, `pricing_split_order`
-  - request field description reworded: `expired_at`
-  - responses added: `503`
-  - description: “…`currency_iso`, `owner`, `contact`, `recurring_interval`, `billing_address` and `billing…” → “…`currency_iso`, `owner`, `contact`, `recurring_interval`, `pricing_split_order`, `accept…”
-- [POST /v1/quotes/{quote_id}/publish - Publish Quote](https://developer.scalepad.com/reference/publishquote)
-  - `422` response description reworded
-  - description: “…it was left unset. The quote's contact must have a first name, a last name, a well-forme…” → “…it was left unset. Response body matches `GET…”
-- [POST /v1/quotes/{quote_id}/sections - Create Quote Sections](https://developer.scalepad.com/reference/createquotesections)
-  - `201` response field added: `acceptance_enabled`, `acceptance_has_terms`, `acceptance_terms`
-  - `201` response field `sections[].line_items[].totals.annual.margin_decimal`: description added
-  - `201` response field `sections[].line_items[].totals.monthly.margin_decimal`: description added
-  - `201` response field `sections[].line_items[].totals.one_time.margin_decimal`: description added
-  - `201` response field `sections[].line_items[].totals.quarterly.margin_decimal`: description added
-  - `201` response field `sections[].line_items[].totals.semi_annual.margin_decimal`: description added
-  - `201` response field `sections[].line_items[].totals.upfront.margin_decimal`: description added
-  - `201` response field `sections[].totals.annual.margin_decimal`: description added
-  - `201` response field `sections[].totals.monthly.margin_decimal`: description added
-  - `201` response field `sections[].totals.one_time.margin_decimal`: description added
-  - `201` response field `sections[].totals.quarterly.margin_decimal`: description added
-  - `201` response field `sections[].totals.semi_annual.margin_decimal`: description added
-  - `201` response field `sections[].totals.upfront.margin_decimal`: description added
-  - `201` response field `totals.annual.margin_decimal`: description added
-  - `201` response field `totals.monthly.margin_decimal`: description added
-  - `201` response field `totals.one_time.margin_decimal`: description added
-  - `201` response field `totals.quarterly.margin_decimal`: description added
-  - `201` response field `totals.semi_annual.margin_decimal`: description added
-  - `201` response field `totals.upfront.margin_decimal`: description added
-  - `201` response field description reworded: `expired_at`, `sections[].line_items[].options[].values[].margin_decimal`, `sections[].line_items[].unit_margin_decimal`, `sections[].line_items[].unit_margin_percentage`, `template_id`
-- [POST /v1/quotes/{quote_id}/sections/{section_id}/line-items - Create Quote Line Items](https://developer.scalepad.com/reference/createquotelineitems)
-  - request field description reworded: `[].category`, `[].unit_cost_decimal`
-  - `201` response field added: `acceptance_enabled`, `acceptance_has_terms`, `acceptance_terms`
-  - `201` response field `sections[].line_items[].totals.annual.margin_decimal`: description added
-  - `201` response field `sections[].line_items[].totals.monthly.margin_decimal`: description added
-  - `201` response field `sections[].line_items[].totals.one_time.margin_decimal`: description added
-  - `201` response field `sections[].line_items[].totals.quarterly.margin_decimal`: description added
-  - `201` response field `sections[].line_items[].totals.semi_annual.margin_decimal`: description added
-  - `201` response field `sections[].line_items[].totals.upfront.margin_decimal`: description added
-  - `201` response field `sections[].totals.annual.margin_decimal`: description added
-  - `201` response field `sections[].totals.monthly.margin_decimal`: description added
-  - `201` response field `sections[].totals.one_time.margin_decimal`: description added
-  - `201` response field `sections[].totals.quarterly.margin_decimal`: description added
-  - `201` response field `sections[].totals.semi_annual.margin_decimal`: description added
-  - `201` response field `sections[].totals.upfront.margin_decimal`: description added
-  - `201` response field `totals.annual.margin_decimal`: description added
-  - `201` response field `totals.monthly.margin_decimal`: description added
-  - `201` response field `totals.one_time.margin_decimal`: description added
-  - `201` response field `totals.quarterly.margin_decimal`: description added
-  - `201` response field `totals.semi_annual.margin_decimal`: description added
-  - `201` response field `totals.upfront.margin_decimal`: description added
-  - `201` response field description reworded: `expired_at`, `sections[].line_items[].options[].values[].margin_decimal`, `sections[].line_items[].unit_margin_decimal`, `sections[].line_items[].unit_margin_percentage`, `template_id`
-- [PATCH /v1/quotes/{quote_id}/sections/{section_id}/line-items/{line_item_id} - Patch Quote Line Item](https://developer.scalepad.com/reference/patchquotesectionlineitem)
-  - request field `unit_cost_decimal`: now nullable, description reworded
-  - request field description reworded: `category`
-  - description: “…quote returns 409. Nested objects + `recurring_interval` are tri-state: omit…” → “…quote returns 409. Nested objects, `recurring_interval` and `unit_cost_decimal` are…” (+1 more edit)
-- [POST /v1/quotes/{quote_id}/send - Send Quote](https://developer.scalepad.com/reference/sendquote)
-  - request field description reworded: `bcc`, `cc`
-  - `202` response field added: `acceptance_enabled`, `acceptance_has_terms`, `acceptance_terms`
-  - `202` response field `sections[].line_items[].totals.annual.margin_decimal`: description added
-  - `202` response field `sections[].line_items[].totals.monthly.margin_decimal`: description added
-  - `202` response field `sections[].line_items[].totals.one_time.margin_decimal`: description added
-  - `202` response field `sections[].line_items[].totals.quarterly.margin_decimal`: description added
-  - `202` response field `sections[].line_items[].totals.semi_annual.margin_decimal`: description added
-  - `202` response field `sections[].line_items[].totals.upfront.margin_decimal`: description added
-  - `202` response field `sections[].totals.annual.margin_decimal`: description added
-  - `202` response field `sections[].totals.monthly.margin_decimal`: description added
-  - `202` response field `sections[].totals.one_time.margin_decimal`: description added
-  - `202` response field `sections[].totals.quarterly.margin_decimal`: description added
-  - `202` response field `sections[].totals.semi_annual.margin_decimal`: description added
-  - `202` response field `sections[].totals.upfront.margin_decimal`: description added
-  - `202` response field `totals.annual.margin_decimal`: description added
-  - `202` response field `totals.monthly.margin_decimal`: description added
-  - `202` response field `totals.one_time.margin_decimal`: description added
-  - `202` response field `totals.quarterly.margin_decimal`: description added
-  - `202` response field `totals.semi_annual.margin_decimal`: description added
-  - `202` response field `totals.upfront.margin_decimal`: description added
-  - `202` response field description reworded: `expired_at`, `sections[].line_items[].options[].values[].margin_decimal`, `sections[].line_items[].unit_margin_decimal`, `sections[].line_items[].unit_margin_percentage`, `template_id`
+## Endpoint-specific changes (7)
+### Other
+- [Clear Objective Responsibility](https://developer.scalepad.com/reference/clearclientobjectiveresponsibility)
+  - route changed: `DELETE /controlmap/v1/clients/{client_id}/frameworks/{framework_id}/objectives/{objective_id}/raci/{person_id}` → `None None`
+  - params removed: `path:client_id*`, `path:framework_id*`, `path:objective_id*`, `path:person_id*`
+  - responses removed: `204`, `400`, `401`, `403`, `404`, `409` +1 more
+- [Create Client's Objective Crosswalk](https://developer.scalepad.com/reference/03_createclientobjectivecrosswalk)
+  - route changed: `POST /controlmap/v1/clients/{client_id}/frameworks/{framework_id}/objectives/{objective_id}/mappings` → `None None`
+  - params removed: `path:client_id*`, `path:framework_id*`, `path:objective_id*`
+  - request fields removed: `crosswalk`
+  - responses removed: `204`, `400`, `401`, `404`, `500`
+- [Create Evidence Request and Generate Signed URLs for Documents](https://developer.scalepad.com/reference/09_evidenceapi-1)
+  - route changed: `POST /controlmap/v1/clients/{client_id}/evidences/{evidence_id}/documents/signed-url` → `None None`
+  - params removed: `path:client_id*`, `path:evidence_id*`
+  - request fields removed: `[].file_name`, `[].file_size_bytes`
+  - responses removed: `201`, `400`, `401`, `404`, `500`
+- [Delete Client's Objective Crosswalk](https://developer.scalepad.com/reference/04_deleteclientobjectivecrosswalk)
+  - route changed: `POST /controlmap/v1/clients/{client_id}/frameworks/{framework_id}/objectives/{objective_id}/mappings/bulk-delete` → `None None`
+  - params removed: `path:client_id*`, `path:framework_id*`, `path:objective_id*`
+  - request fields removed: `crosswalk`
+  - responses removed: `204`, `400`, `401`, `404`, `500`
+- [Partially Update Client Objective](https://developer.scalepad.com/reference/06_updateclientobjectivebyid)
+  - route changed: `PATCH /controlmap/v1/clients/{client_id}/objectives/{objective_id}` → `None None`
+  - params removed: `path:client_id*`, `path:objective_id*`
+  - request fields removed: `current_maturity`, `description`, `implementation_details`, `in_scope`, `remarks`, `status` +2 more
+  - responses removed: `200`, `400`, `401`, `404`, `500`
+- [Unmap Risk from Assets, Asset Types, Threats, Vulnerabilities, or Vendors](https://developer.scalepad.com/reference/bulkdeleteentitiesfromclientrisk)
+  - route changed: `POST /controlmap/v1/clients/{client_id}/risks/{risk_id}/mappings/bulk-delete` → `None None`
+  - params removed: `path:client_id*`, `path:risk_id*`
+  - request fields removed: `action_item_codes`, `asset_codes`, `asset_type_names`, `control_codes`, `objective_codes`, `objective_ids` +3 more
+  - responses removed: `204`, `400`, `401`, `404`, `500`
+- [Update Client Procedure](https://developer.scalepad.com/reference/patchclientprocedure)
+  - route changed: `PATCH /controlmap/v1/clients/{client_id}/procedures/{procedure_id}` → `None None`
+  - params removed: `path:client_id*`, `path:procedure_id*`
+  - request fields removed: `approver`, `code`, `contributors`, `data_classification`, `description`, `name` +6 more
+  - responses removed: `200`, `400`, `401`, `403`, `404`, `409` +1 more
