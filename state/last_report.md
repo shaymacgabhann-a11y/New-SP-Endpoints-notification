@@ -1,362 +1,169 @@
-# ScalePad developer docs: changes detected 2026-12-09 01:14 UTC
+# ScalePad developer docs: changes detected 2026-12-10 05:38 UTC
 
-Tracking 914 endpoints at https://developer.scalepad.com. **163 added · 161 removed · 5 changed**
+Tracking 914 endpoints at https://developer.scalepad.com. **0 added · 0 removed · 13 changed**
 
-## Added (163)
-### Platform API
-- [POST /app/v1/account-team/member/role/create - Create Team Role](https://developer.scalepad.com/reference/create-account-team-role)
-- [POST /app/v1/account-team/member/role/primary/update - Update Primary Team Role](https://developer.scalepad.com/reference/update-account-primary-team-role)
-- [POST /app/v1/account-team/member/role/remove - Delete Team Role](https://developer.scalepad.com/reference/delete-account-team-role)
-- [PUT /app/v1/account-team/member/role/rename - Rename Team Role](https://developer.scalepad.com/reference/rename-account-team-role)
-- [GET /app/v1/account-team/members - List Account Team Members](https://developer.scalepad.com/reference/list-account-team-members)
-- [GET /app/v1/account-team/roles - List Account Team Member Roles](https://developer.scalepad.com/reference/list-account-team-member-roles)
-- [DELETE /app/v1/account/logo - Delete Account Logo](https://developer.scalepad.com/reference/delete-account-logo)
-- [GET /app/v1/account/logo - Get Account Logo](https://developer.scalepad.com/reference/get-account-logo)
-- [POST /app/v1/account/logo - Upload Account Logo](https://developer.scalepad.com/reference/upload-account-logo)
-- [GET /app/v1/account/settings - Get Account Settings](https://developer.scalepad.com/reference/get-account-settings)
-- [PATCH /app/v1/account/settings - Update Account Settings](https://developer.scalepad.com/reference/update-account-settings)
-- [GET /app/v1/assets/contacts/export - Export Contacts](https://developer.scalepad.com/reference/export-asset-contacts)
-- [GET /app/v1/assets/contacts/report/pdf - Download Contacts Report PDF](https://developer.scalepad.com/reference/download-asset-contacts-report-pdf)
-- [GET /app/v1/assets/hardware - List Assets Hardware](https://developer.scalepad.com/reference/list-assets-hardware)
-- [POST /app/v1/assets/hardware/attached-agreements/lookup - Look Up Agreements for a Hardware Asset](https://developer.scalepad.com/reference/list-hardware-asset-attached-agreements)
-- [POST /app/v1/assets/hardware/attached-initiatives/lookup - List Attached Initiatives](https://developer.scalepad.com/reference/list-hardware-attached-initiatives)
-- [GET /app/v1/assets/hardware/custom-fields - List Hardware Custom Fields](https://developer.scalepad.com/reference/list-hardware-custom-fields)
-- [POST /app/v1/assets/hardware/custom-fields - Create Hardware Custom Field](https://developer.scalepad.com/reference/create-hardware-custom-field)
-- [DELETE /app/v1/assets/hardware/custom-fields/{hardware_custom_field_id} - Delete Hardware Custom Field](https://developer.scalepad.com/reference/delete-hardware-custom-field)
-- [PUT /app/v1/assets/hardware/custom-fields/{hardware_custom_field_id} - Update Hardware Custom Field](https://developer.scalepad.com/reference/update-hardware-custom-field)
-- [POST /app/v1/assets/hardware/custom-fields/{hardware_custom_field_id}/values/assign - Assign Hardware Custom Field Value](https://developer.scalepad.com/reference/assign-hardware-custom-field-value)
-- [POST /app/v1/assets/hardware/custom-fields/{hardware_custom_field_id}/values/unassign - Unassign Hardware Custom Field Value](https://developer.scalepad.com/reference/unassign-hardware-custom-field-value)
-- [GET /app/v1/assets/hardware/dashboard - Get Hardware Summary](https://developer.scalepad.com/reference/get-hardware-summary)
-- [POST /app/v1/assets/hardware/export/csv - Download hardware CSV export](https://developer.scalepad.com/reference/download-asset-hardware-csv-export)
-- [POST /app/v1/assets/hardware/export/legacy/xlsx - Download previous Hardware spreadsheet](https://developer.scalepad.com/reference/download-asset-previous-hardware-spreadsheet)
-- [POST /app/v1/assets/hardware/export/pdf - Download hardware PDF export](https://developer.scalepad.com/reference/download-asset-hardware-pdf-export)
-- [POST /app/v1/assets/hardware/export/xlsx - Download hardware XLSX export](https://developer.scalepad.com/reference/download-asset-hardware-xlsx-export)
-- [GET /app/v1/assets/hardware/lifecycle-report/availability - Get Hardware Lifecycle Report Availability](https://developer.scalepad.com/reference/get-asset-hardware-lifecycle-report-availability)
-- [POST /app/v1/assets/hardware/lifecycle-report/pdf - Download Hardware Lifecycle Report PDF](https://developer.scalepad.com/reference/download-asset-hardware-lifecycle-report-pdf)
-- [GET /app/v1/assets/hardware/lifecycles - List active hardware lifecycle records](https://developer.scalepad.com/reference/list-active-hardware-lifecycle-records)
-- [GET /app/v1/assets/hardware/metadata - Get Hardware Asset Metadata](https://developer.scalepad.com/reference/get-hardware-asset-metadata)
-- [POST /app/v1/assets/hardware/overview - Retrieve Hardware Asset Overview](https://developer.scalepad.com/reference/retrieve-hardware-asset-overview)
-- [PUT /app/v1/assets/hardware/replacement-cost - Update Assets Hardware Replacement Cost](https://developer.scalepad.com/reference/update-assets-hardware-replacement-cost)
-- [POST /app/v1/assets/hardware/sources - Get Hardware Asset Sources](https://developer.scalepad.com/reference/get-hardware-asset-sources)
-- [PUT /app/v1/assets/hardware/type - Update Assets Hardware Type](https://developer.scalepad.com/reference/update-assets-hardware-type)
-- [PUT /app/v1/assets/hardware/visibility - Update Assets Hardware Visibility](https://developer.scalepad.com/reference/update-assets-hardware-visibility)
-- [PATCH /app/v1/assets/hardware/{hardware_asset_id}/overrides - Patch hardware asset overrides](https://developer.scalepad.com/reference/patch-hardware-asset-overrides)
-- [GET /app/v1/assets/types - List hardware types](https://developer.scalepad.com/reference/list-asset-hardware-types)
-- [POST /app/v1/assets/types - Create hardware type](https://developer.scalepad.com/reference/create-asset-hardware-type)
-- [DELETE /app/v1/assets/types/{id} - Delete a hardware type](https://developer.scalepad.com/reference/delete-asset-hardware-type)
-- [GET /app/v1/assets/types/{id} - Get hardware type details](https://developer.scalepad.com/reference/get-asset-hardware-type-details)
-- [PATCH /app/v1/assets/types/{id} - Rename hardware type](https://developer.scalepad.com/reference/rename-asset-hardware-type)
-- [POST /app/v1/assets/types/{id}/reassign - Reassign hardware to another type](https://developer.scalepad.com/reference/reassign-asset-hardware-to-another-type)
-- [PATCH /app/v1/assets/types/{id}/replacement - Patch asset type replacement settings](https://developer.scalepad.com/reference/patch-asset-type-replacement-settings)
-- [GET /app/v1/authorization - Get Account Authorization](https://developer.scalepad.com/reference/get-account-authorization)
-- [POST /app/v1/authorization/clients/filter - Filter Authorized Clients](https://developer.scalepad.com/reference/filter-authorization-authorized-clients)
-- [GET /app/v1/calendar/events - List calendar events](https://developer.scalepad.com/reference/list-calendar-events)
-- [GET /app/v1/client-groups - List Client Groups](https://developer.scalepad.com/reference/list-client-groups)
-- [POST /app/v1/client-groups - Create Client Group](https://developer.scalepad.com/reference/create-client-group)
-- [DELETE /app/v1/client-groups/{client_group_id} - Delete Client Group](https://developer.scalepad.com/reference/delete-client-group)
-- [GET /app/v1/client-groups/{client_group_id} - Get Client Group](https://developer.scalepad.com/reference/get-client-group)
-- [PUT /app/v1/client-groups/{client_group_id} - Update Client Group](https://developer.scalepad.com/reference/update-client-group)
-- [POST /app/v1/client-groups/{client_group_id}/assignments - Assign Client Group Members](https://developer.scalepad.com/reference/assign-client-group-members)
-- [POST /app/v1/client-groups/{client_group_id}/assignments/unassign - Unassign Client Group Members](https://developer.scalepad.com/reference/unassign-client-group-members)
-- [GET /app/v1/clients - List Clients](https://developer.scalepad.com/reference/list-platform-clients)
-- [PATCH /app/v1/clients - Update Clients](https://developer.scalepad.com/reference/update-clients)
-- [POST /app/v1/clients - Create Client](https://developer.scalepad.com/reference/create-client)
-- [PUT /app/v1/clients/access-group - Update Client Access Group](https://developer.scalepad.com/reference/update-client-access-group)
-- [PUT /app/v1/clients/account-team - Assign Client Team Members](https://developer.scalepad.com/reference/assign-account-client-team-members)
-- [PUT /app/v1/clients/account-team/unassign - Unassign Client Team Members](https://developer.scalepad.com/reference/unassign-account-client-team-members)
-- [POST /app/v1/clients/export/csv - Export Clients CSV](https://developer.scalepad.com/reference/export-clients-csv)
-- [POST /app/v1/clients/export/xlsx - Export Clients XLSX](https://developer.scalepad.com/reference/export-clients-xlsx)
-- [GET /app/v1/clients/lookup - Search Clients](https://developer.scalepad.com/reference/search-clients)
-- [PATCH /app/v1/clients/tags - Add or Remove Client Tags](https://developer.scalepad.com/reference/add-or-remove-client-tags)
-- [DELETE /app/v1/clients/{client_id} - Delete Client](https://developer.scalepad.com/reference/delete-client)
-- [GET /app/v1/clients/{client_id} - Get Client](https://developer.scalepad.com/reference/get-platform-client)
-- [PATCH /app/v1/clients/{client_id} - Update Client](https://developer.scalepad.com/reference/update-client)
-- [GET /app/v1/clients/{client_id}/authorization - Get Client Authorization](https://developer.scalepad.com/reference/get-client-authorization)
-- [DELETE /app/v1/clients/{client_id}/contact/quoting - Clear Quoting Contact](https://developer.scalepad.com/reference/clear-quoting-contact)
-- [GET /app/v1/clients/{client_id}/contact/quoting - Get Quoting Contact](https://developer.scalepad.com/reference/get-quoting-contact)
-- [PUT /app/v1/clients/{client_id}/contact/quoting - Assign Quoting Contact](https://developer.scalepad.com/reference/assign-quoting-contact)
-- [PUT /app/v1/clients/{client_id}/key-contacts - Assign Client Key Contacts](https://developer.scalepad.com/reference/assign-account-client-key-contacts)
-- [PUT /app/v1/clients/{client_id}/key-contacts/unassign - Unassign Client Key Contacts](https://developer.scalepad.com/reference/unassign-account-client-key-contacts)
-- [GET /app/v1/clients/{client_id}/mention-access - Get Client Mention Access](https://developer.scalepad.com/reference/get-client-mention-access)
-- [GET /app/v1/clients/{client_id}/settings - Get Client Settings](https://developer.scalepad.com/reference/get-client-settings)
-- [PUT /app/v1/clients/{client_id}/tags - Update Client Tags](https://developer.scalepad.com/reference/update-client-tags)
-- [GET /app/v1/clients/{client_id}/types - List Client Types](https://developer.scalepad.com/reference/list-asset-client-types)
-- [GET /app/v1/clients/{client_id}/types/{id} - Get Client Type](https://developer.scalepad.com/reference/get-asset-client-type)
-- [DELETE /app/v1/clients/{client_id}/types/{id}/replacement - Clear client asset type replacement settings](https://developer.scalepad.com/reference/clear-client-asset-type-replacement-settings)
-- [PATCH /app/v1/clients/{client_id}/types/{id}/replacement - Patch client asset type replacement settings](https://developer.scalepad.com/reference/patch-client-asset-type-replacement-settings)
-- [GET /app/v1/comments - List Comments](https://developer.scalepad.com/reference/list-comments)
-- [POST /app/v1/comments - Create Comment](https://developer.scalepad.com/reference/create-comment)
-- [DELETE /app/v1/comments/{comment_id} - Delete Comment or reply](https://developer.scalepad.com/reference/delete-comment-or-reply)
-- [PATCH /app/v1/comments/{comment_id} - Update Comment](https://developer.scalepad.com/reference/update-comment)
-- [PUT /app/v1/comments/{comment_id}/reactions/add - Add Comment reaction](https://developer.scalepad.com/reference/add-comment-reaction)
-- [PUT /app/v1/comments/{comment_id}/reactions/remove - Remove Comment reaction](https://developer.scalepad.com/reference/remove-comment-reaction)
-- [GET /app/v1/comments/{comment_id}/replies - List Comment replies](https://developer.scalepad.com/reference/list-comment-replies)
-- [POST /app/v1/comments/{comment_id}/replies - Create Comment reply](https://developer.scalepad.com/reference/create-comment-reply)
-- [GET /app/v1/contacts - List Contacts](https://developer.scalepad.com/reference/list-platform-contacts)
-- [PATCH /app/v1/contacts - Update Contact Visibility](https://developer.scalepad.com/reference/update-contact-visibility)
-- [POST /app/v1/contacts - Create Contact](https://developer.scalepad.com/reference/create-contact)
-- [GET /app/v1/contacts/summary - Get Contact Summary](https://developer.scalepad.com/reference/get-contact-summary)
-- [GET /app/v1/contacts/{contact_id} - Get Contact](https://developer.scalepad.com/reference/get-platform-contact)
-- [PUT /app/v1/contacts/{contact_id}/hidden-status - Update Contact Hidden Status](https://developer.scalepad.com/reference/update-contact-hidden-status)
-- [GET /app/v1/entity-history - List Entity History](https://developer.scalepad.com/reference/list-entity-history)
-- [GET /app/v1/featurebase/updates - List Featurebase Updates](https://developer.scalepad.com/reference/list-featurebase-updates)
-- [POST /app/v1/featurebase/updates/read - Read Featurebase Updates](https://developer.scalepad.com/reference/read-featurebase-updates)
-- [GET /app/v1/inbox/notifications - List Inbox Notifications](https://developer.scalepad.com/reference/list-inbox-notifications)
-- [POST /app/v1/inbox/notifications/read-all - Mark All Inbox Notifications Read](https://developer.scalepad.com/reference/mark-all-inbox-notifications-read)
-- [GET /app/v1/inbox/notifications/unread-count - Get Inbox Unread Count](https://developer.scalepad.com/reference/get-inbox-unread-count)
-- [POST /app/v1/inbox/notifications/{inbox_notification_id}/health-input - Record Inbox Health Input](https://developer.scalepad.com/reference/record-inbox-health-input)
-- [POST /app/v1/inbox/notifications/{inbox_notification_id}/read - Mark Inbox Notification Read](https://developer.scalepad.com/reference/mark-inbox-notification-read)
-- [POST /app/v1/inbox/notifications/{inbox_notification_id}/replies - Reply to Inbox Notification](https://developer.scalepad.com/reference/reply-to-inbox-notification)
-- [GET /app/v1/inbox/notifications/{inbox_notification_id}/resolve - Resolve Inbox Notification Destination](https://developer.scalepad.com/reference/resolve-inbox-notification-destination)
-- [GET /app/v1/inbox/settings - Get Inbox Settings](https://developer.scalepad.com/reference/get-inbox-settings)
-- [POST /app/v1/inbox/settings/update - Update Inbox Settings](https://developer.scalepad.com/reference/update-inbox-settings)
-- [GET /app/v1/members/lookup - Search Members](https://developer.scalepad.com/reference/search-user-members)
-- [GET /app/v1/permissions - List permissions](https://developer.scalepad.com/reference/list-permissions)
-- [POST /app/v1/rich-text/files - Upload Rich-Text Image](https://developer.scalepad.com/reference/upload-rich-text-image)
-- [GET /app/v1/rich-text/files/{rich_text_file_id} - Get Rich-Text Image](https://developer.scalepad.com/reference/get-rich-text-image)
-- [GET /app/v1/roles - List Role](https://developer.scalepad.com/reference/list-role)
-- [POST /app/v1/roles - Create Role](https://developer.scalepad.com/reference/create-role)
-- [PUT /app/v1/roles/{role_id} - Update Role](https://developer.scalepad.com/reference/update-role)
-- [PUT /app/v1/saved-view-defaults/{key} - Set Saved view default](https://developer.scalepad.com/reference/set-saved-view-default)
-- [GET /app/v1/saved-views - List Saved views](https://developer.scalepad.com/reference/list-saved-views)
-- [POST /app/v1/saved-views - Create Saved view](https://developer.scalepad.com/reference/create-saved-view)
-- [DELETE /app/v1/saved-views/{saved_view_id} - Delete Saved view](https://developer.scalepad.com/reference/delete-saved-view)
-- [PATCH /app/v1/saved-views/{saved_view_id} - Update Saved view](https://developer.scalepad.com/reference/update-saved-view)
-- [POST /app/v1/search - Search Launchpad](https://developer.scalepad.com/reference/search-launchpad)
-- [GET /app/v1/segments - List Segments](https://developer.scalepad.com/reference/list-segments)
-- [GET /app/v1/sites - List Sites](https://developer.scalepad.com/reference/list-platform-sites)
-- [DELETE /app/v1/sites/{child_site_id}/link - Unlink Site](https://developer.scalepad.com/reference/unlink-site)
-- [POST /app/v1/sites/{child_site_id}/link - Link Site](https://developer.scalepad.com/reference/link-site)
-- [GET /app/v1/sites/{site_id} - Get Site](https://developer.scalepad.com/reference/get-platform-site)
-- [GET /app/v1/tags - List Tags](https://developer.scalepad.com/reference/list-tags)
-- [POST /app/v1/tags - Create Tag](https://developer.scalepad.com/reference/create-tag)
-- [DELETE /app/v1/tags/{tag_id} - Delete Tag](https://developer.scalepad.com/reference/delete-tag)
-- [PUT /app/v1/tags/{tag_id} - Update Tag](https://developer.scalepad.com/reference/update-tag)
-- [GET /app/v1/task-templates - List Task Templates](https://developer.scalepad.com/reference/list-task-templates)
-- [POST /app/v1/task-templates - Create Task Template](https://developer.scalepad.com/reference/create-task-template)
-- [DELETE /app/v1/task-templates/{task_template_id} - Delete Task Template](https://developer.scalepad.com/reference/delete-task-template)
-- [GET /app/v1/task-templates/{task_template_id} - Get Task Template](https://developer.scalepad.com/reference/get-task-template)
-- [PUT /app/v1/task-templates/{task_template_id} - Update Task Template](https://developer.scalepad.com/reference/update-task-template)
-- [POST /app/v1/task-templates/{task_template_id}/duplicate - Duplicate Task Template](https://developer.scalepad.com/reference/duplicate-task-template)
-- [GET /app/v1/tasks - List Tasks](https://developer.scalepad.com/reference/list-tasks)
-- [POST /app/v1/tasks - Create Task](https://developer.scalepad.com/reference/create-task)
-- [DELETE /app/v1/tasks/{action_item_id}/ticket - Unlink the PSA ticket from a task](https://developer.scalepad.com/reference/unlink-psa-ticket-from-task)
-- [GET /app/v1/tasks/{action_item_id}/ticket - Get the linked PSA ticket state for a task](https://developer.scalepad.com/reference/get-linked-psa-ticket-state-for-task)
-- [POST /app/v1/tasks/{action_item_id}/ticket - Create and Link a Ticket to a Task](https://developer.scalepad.com/reference/create-and-link-ticket-to-task)
-- [PUT /app/v1/tasks/{action_item_id}/ticket - Attach Existing Task Ticket](https://developer.scalepad.com/reference/attach-existing-task-ticket)
-- [DELETE /app/v1/tasks/{id} - Delete Task](https://developer.scalepad.com/reference/delete-task)
-- [GET /app/v1/tasks/{id} - Get Task](https://developer.scalepad.com/reference/get-task)
-- [PUT /app/v1/tasks/{id} - Update Task](https://developer.scalepad.com/reference/update-task)
-- [POST /app/v1/tasks/{id}/assignees/contacts - Assign a client contact to a task](https://developer.scalepad.com/reference/assign-client-contact-to-task)
-- [DELETE /app/v1/tasks/{id}/assignees/contacts/{contact_id} - Remove a client contact from a task](https://developer.scalepad.com/reference/remove-client-contact-from-task)
-- [PUT /app/v1/tasks/{id}/completion-status - Update Task Completion Status](https://developer.scalepad.com/reference/update-task-completion-status)
-- [PUT /app/v1/tasks/{id}/pin - Update Task Pin Status](https://developer.scalepad.com/reference/update-task-pin-status)
-- [POST /app/v1/tasks/{id}/reposition - Reposition Task](https://developer.scalepad.com/reference/reposition-task)
-- [GET /app/v1/user/{user_id} - Get User](https://developer.scalepad.com/reference/get-user)
-- [PATCH /app/v1/user/{user_id} - Update User Preferences](https://developer.scalepad.com/reference/update-user-preferences)
-- [GET /app/v1/users - List Active Users](https://developer.scalepad.com/reference/list-active-users)
-- [GET /app/v1/users/manage - List managed users](https://developer.scalepad.com/reference/list-managed-users)
-- [POST /app/v1/users/manage - Grant Lifecycle Manager access](https://developer.scalepad.com/reference/grant-user-lifecycle-manager-access)
-- [PUT /app/v1/users/manage/revoke - Revoke access from managed users](https://developer.scalepad.com/reference/revoke-access-from-managed-users)
-- [GET /app/v1/users/{user_id}/account-team-assignments - List user account-team assignments](https://developer.scalepad.com/reference/list-user-account-team-assignments)
-- [GET /app/v1/users/{user_id}/client-access - Get user client access](https://developer.scalepad.com/reference/get-user-client-access)
-- [GET /app/v1/users/{user_id}/permissions - Get user permissions](https://developer.scalepad.com/reference/get-user-permissions)
-- [PUT /app/v1/users/{user_id}/permissions - Update user permissions](https://developer.scalepad.com/reference/update-user-permissions)
-- [GET /app/v1/verticals - List Verticals](https://developer.scalepad.com/reference/list-verticals)
-- [POST /app/v1/verticals - Create Vertical](https://developer.scalepad.com/reference/create-vertical)
-- [DELETE /app/v1/verticals/{vertical_id} - Delete Vertical](https://developer.scalepad.com/reference/delete-vertical)
-- [PUT /app/v1/verticals/{vertical_id} - Update Vertical](https://developer.scalepad.com/reference/update-vertical)
+## Changes across many endpoints (21)
+- request/response examples updated - **12 endpoints** (Quoter API ×9, ControlMap API ×3)
+- `200` response field `sections[].line_items[].totals.annual.margin_decimal`: description added - **5 endpoints** (Quoter API)
+- `200` response field `sections[].line_items[].totals.monthly.margin_decimal`: description added - **5 endpoints** (Quoter API)
+- `200` response field `sections[].line_items[].totals.one_time.margin_decimal`: description added - **5 endpoints** (Quoter API)
+- `200` response field `sections[].line_items[].totals.quarterly.margin_decimal`: description added - **5 endpoints** (Quoter API)
+- `200` response field `sections[].line_items[].totals.semi_annual.margin_decimal`: description added - **5 endpoints** (Quoter API)
+- `200` response field `sections[].line_items[].totals.upfront.margin_decimal`: description added - **5 endpoints** (Quoter API)
+- `200` response field `sections[].totals.annual.margin_decimal`: description added - **5 endpoints** (Quoter API)
+- `200` response field `sections[].totals.monthly.margin_decimal`: description added - **5 endpoints** (Quoter API)
+- `200` response field `sections[].totals.one_time.margin_decimal`: description added - **5 endpoints** (Quoter API)
+- `200` response field `sections[].totals.quarterly.margin_decimal`: description added - **5 endpoints** (Quoter API)
+- `200` response field `sections[].totals.semi_annual.margin_decimal`: description added - **5 endpoints** (Quoter API)
+- `200` response field `sections[].totals.upfront.margin_decimal`: description added - **5 endpoints** (Quoter API)
+- `200` response field `totals.annual.margin_decimal`: description added - **5 endpoints** (Quoter API)
+- `200` response field `totals.monthly.margin_decimal`: description added - **5 endpoints** (Quoter API)
+- `200` response field `totals.one_time.margin_decimal`: description added - **5 endpoints** (Quoter API)
+- `200` response field `totals.quarterly.margin_decimal`: description added - **5 endpoints** (Quoter API)
+- `200` response field `totals.semi_annual.margin_decimal`: description added - **5 endpoints** (Quoter API)
+- `200` response field `totals.upfront.margin_decimal`: description added - **5 endpoints** (Quoter API)
+- `200` response field added: `acceptance_enabled`, `acceptance_has_terms`, `acceptance_terms` - **5 endpoints** (Quoter API)
+- `200` response field description reworded: `expired_at`, `sections[].line_items[].options[].values[].margin_decimal`, `sections[].line_items[].unit_margin_decimal`, `sections[].line_items[].unit_margin_percentage`, `template_id` - **5 endpoints** (Quoter API)
 
-### ScalePad CS API
-- [GET /cs/v1/meeting-policies/{meeting_policy_id} - Get Meeting Policy](https://developer.scalepad.com/reference/get-meeting-policy)
+## Endpoint-specific changes (11)
+### ControlMap API
+- [PATCH /controlmap/v1/clients/{client_id}/governance/{governance_id} - Update Client Governance](https://developer.scalepad.com/reference/patchclientgovernancedocument)
+  - title: “Partially Update Client's Governance” → “Update Client Governance”
+  - request field added: `name`
+  - request field `title`: now nullable, description reworded
+  - request field description reworded: `approver`, `code`, `contributors`, `description`, `status`
+  - responses added: `403`, `409`
+  - `200` response field added: `title`
+  - `200` response field description reworded: `name`
+  - `400` response description reworded
+  - summary: “Partially Update Client's Governance” → “Update Client Governance”
+  - description: “Updates specific fields of a governance.…” → “Updates supplied fields of a governance…” (+14 more edits)
+- [PATCH /controlmap/v1/clients/{client_id}/policies/{policy_id} - Update Client Policy](https://developer.scalepad.com/reference/patchclientpolicy)
+  - title: “Partially Update Client's Policy” → “Update Client Policy”
+  - request field added: `name`
+  - request field `title`: now nullable, description reworded
+  - request field description reworded: `approver`, `code`, `contributors`, `status`
+  - responses added: `403`, `409`
+  - `200` response field added: `title`
+  - `200` response field description reworded: `name`
+  - `400` response description reworded
+  - summary: “Partially Update Client's Policy” → “Update Client Policy”
+  - description: “Updates specific fields of a policy.…” → “Updates supplied fields of a policy.…” (+12 more edits)
+- [PATCH /controlmap/v1/clients/{client_id}/procedures/{procedure_id} - Update Client Procedure](https://developer.scalepad.com/reference/patchclientprocedure)
+  - title: “Partially Update Client's Procedure” → “Update Client Procedure”
+  - request field added: `name`
+  - request field `title`: now nullable, description reworded
+  - request field description reworded: `approver`, `code`, `contributors`, `description`, `status`
+  - responses added: `403`, `409`
+  - `200` response field added: `title`
+  - `200` response field description reworded: `name`
+  - `400` response description reworded
+  - summary: “Partially Update Client's Procedure” → “Update Client Procedure”
+  - description: “Updates specific fields of a procedure…” → “Updates supplied fields of a procedure.…” (+13 more edits)
 
-## Removed (161)
-### Platform API
-- [POST /app/v1/account-team/member/role/create - Create Team Role](https://developer.scalepad.com/reference/apiv1accountteammemberrolecreate)
-- [POST /app/v1/account-team/member/role/primary/update - Update Primary Team Role](https://developer.scalepad.com/reference/apiv1accountteammemberroleprimaryupdate)
-- [POST /app/v1/account-team/member/role/remove - Delete Team Role](https://developer.scalepad.com/reference/apiv1accountteammemberroleremove)
-- [PUT /app/v1/account-team/member/role/rename - Rename Team Role](https://developer.scalepad.com/reference/apiv1accountteammemberrolerename)
-- [GET /app/v1/account-team/members - List Account Team Members](https://developer.scalepad.com/reference/apipublicv1accountteammemberslist)
-- [GET /app/v1/account-team/roles - List Account Team Member Roles](https://developer.scalepad.com/reference/apipublicv1accountteammemberroleslist)
-- [DELETE /app/v1/account/logo - Delete Account Logo](https://developer.scalepad.com/reference/apipublicv1accountlogodelete)
-- [GET /app/v1/account/logo - Get Account Logo](https://developer.scalepad.com/reference/apipublicv1accountlogoget)
-- [POST /app/v1/account/logo - Upload Account Logo](https://developer.scalepad.com/reference/apipublicv1accountlogoupload)
-- [GET /app/v1/account/settings - Get Account Settings](https://developer.scalepad.com/reference/apipublicv1accountsettingsget)
-- [PATCH /app/v1/account/settings - Update Account Settings](https://developer.scalepad.com/reference/apipublicv1accountsettingspatch)
-- [GET /app/v1/assets/contacts/export - Assets Contacts Export](https://developer.scalepad.com/reference/apipublicv1assetscontactsexport)
-- [GET /app/v1/assets/contacts/report/pdf - Export Assets Contacts Report Pdf](https://developer.scalepad.com/reference/apipublicv1assetscontactsreportpdf)
-- [GET /app/v1/assets/hardware - List Assets Hardware](https://developer.scalepad.com/reference/apipublicv1assetshardwarelist)
-- [POST /app/v1/assets/hardware/attached-agreements/lookup - Assets Hardware Attached Agreements](https://developer.scalepad.com/reference/apipublicv1assetshardwareattachedagreements)
-- [POST /app/v1/assets/hardware/attached-initiatives/lookup - List Attached Initiatives](https://developer.scalepad.com/reference/apipublicv1assetshardwareattachedinitiatives)
-- [GET /app/v1/assets/hardware/custom-fields - List hardware custom field definitions.](https://developer.scalepad.com/reference/apipublicv1hardwarecustomfieldlist)
-- [POST /app/v1/assets/hardware/custom-fields - Create a hardware custom field definition.](https://developer.scalepad.com/reference/apipublicv1hardwarecustomfieldcreate)
-- [DELETE /app/v1/assets/hardware/custom-fields/{hardware_custom_field_id} - Delete a hardware custom field definition.](https://developer.scalepad.com/reference/apipublicv1hardwarecustomfielddelete)
-- [PUT /app/v1/assets/hardware/custom-fields/{hardware_custom_field_id} - Update a hardware custom field definition.](https://developer.scalepad.com/reference/apipublicv1hardwarecustomfieldupdate)
-- [POST /app/v1/assets/hardware/custom-fields/{hardware_custom_field_id}/values/assign - Assign Hardware Custom Field Value](https://developer.scalepad.com/reference/apipublicv1hardwarecustomfieldvalueassign)
-- [POST /app/v1/assets/hardware/custom-fields/{hardware_custom_field_id}/values/unassign - Unassign Hardware Custom Field Value](https://developer.scalepad.com/reference/apipublicv1hardwarecustomfieldvalueunassign)
-- [GET /app/v1/assets/hardware/dashboard - Get Hardware Summary](https://developer.scalepad.com/reference/apipublicv1assetshardwaredashboardsummaryget)
-- [POST /app/v1/assets/hardware/export/csv - Download hardware CSV export](https://developer.scalepad.com/reference/apipublicv1assetshardwareexportcsv)
-- [POST /app/v1/assets/hardware/export/legacy/xlsx - Download previous Hardware spreadsheet](https://developer.scalepad.com/reference/apipublicv1assetshardwarelegacyexportxlsx)
-- [POST /app/v1/assets/hardware/export/pdf - Download hardware PDF export](https://developer.scalepad.com/reference/apipublicv1assetshardwareexportpdf)
-- [POST /app/v1/assets/hardware/export/xlsx - Download hardware XLSX export](https://developer.scalepad.com/reference/apipublicv1assetshardwareexportxlsx)
-- [GET /app/v1/assets/hardware/lifecycle-report/availability - Get Hardware Lifecycle Report Availability](https://developer.scalepad.com/reference/apipublicv1assetshardwarelifecyclereportavailabilityget)
-- [POST /app/v1/assets/hardware/lifecycle-report/pdf - Download Hardware Lifecycle Report PDF](https://developer.scalepad.com/reference/apipublicv1assetshardwarelifecyclereportpdf)
-- [GET /app/v1/assets/hardware/lifecycles - List active hardware lifecycle records](https://developer.scalepad.com/reference/apipublicv1assetshardwarelifecycles)
-- [GET /app/v1/assets/hardware/metadata - Get Hardware Asset Metadata](https://developer.scalepad.com/reference/apipublicv1assetshardwaremetadataget)
-- [POST /app/v1/assets/hardware/overview - Retrieve Hardware Asset Overview](https://developer.scalepad.com/reference/apipublicv1assetshardwareoverview)
-- [PUT /app/v1/assets/hardware/replacement-cost - Update Assets Hardware Replacement Cost](https://developer.scalepad.com/reference/apipublicv1assetshardwarereplacementcostupdate)
-- [POST /app/v1/assets/hardware/sources - Hardware Sources](https://developer.scalepad.com/reference/apipublicv1assetshardwaresourcesget)
-- [PUT /app/v1/assets/hardware/type - Update Assets Hardware Type](https://developer.scalepad.com/reference/apipublicv1assetshardwaretypeupdate)
-- [PUT /app/v1/assets/hardware/visibility - Update Assets Hardware Visibility](https://developer.scalepad.com/reference/apipublicv1assetshardwarevisibilityupdate)
-- [PATCH /app/v1/assets/hardware/{hardware_asset_id}/overrides - Patch hardware asset overrides](https://developer.scalepad.com/reference/apipublicv1hardwareassetoverridespatch)
-- [GET /app/v1/assets/types - List hardware types](https://developer.scalepad.com/reference/apipublicv1assetstypeslist)
-- [POST /app/v1/assets/types - Create hardware type](https://developer.scalepad.com/reference/apipublicv1assetstypescreate)
-- [DELETE /app/v1/assets/types/{id} - Delete a hardware type](https://developer.scalepad.com/reference/apipublicv1assetstypesdelete)
-- [GET /app/v1/assets/types/{id} - Get hardware type details](https://developer.scalepad.com/reference/apipublicv1assetstypesget)
-- [PATCH /app/v1/assets/types/{id} - Rename hardware type](https://developer.scalepad.com/reference/apipublicv1assetstypespatch)
-- [POST /app/v1/assets/types/{id}/reassign - Reassign hardware to another type](https://developer.scalepad.com/reference/apipublicv1assetstypesreassign)
-- [PATCH /app/v1/assets/types/{id}/replacement - Patch asset type replacement settings](https://developer.scalepad.com/reference/apipublicv1assetstypesreplacementpatch)
-- [GET /app/v1/authorization - Get Account Authorization](https://developer.scalepad.com/reference/apipublicv1accountauthorizationget)
-- [POST /app/v1/authorization/clients/filter - Filter Authorized Clients](https://developer.scalepad.com/reference/apipublicv1authorizationclientsfilter)
-- [GET /app/v1/calendar/events - List calendar events](https://developer.scalepad.com/reference/apipublicv1calendareventlist)
-- [GET /app/v1/client-groups - List Client Groups](https://developer.scalepad.com/reference/apipublicv1clientgroupslist)
-- [POST /app/v1/client-groups - Create Client Group](https://developer.scalepad.com/reference/apipublicv1clientgroupscreate)
-- [DELETE /app/v1/client-groups/{client_group_id} - Delete Client Group](https://developer.scalepad.com/reference/apipublicv1clientgroupsdelete)
-- [GET /app/v1/client-groups/{client_group_id} - Get Client Group](https://developer.scalepad.com/reference/apipublicv1clientgroupsget)
-- [PUT /app/v1/client-groups/{client_group_id} - Update Client Group](https://developer.scalepad.com/reference/apipublicv1clientgroupsupdate)
-- [POST /app/v1/client-groups/{client_group_id}/assignments - Client Group Assign](https://developer.scalepad.com/reference/apipublicv1clientgroupmembersassign)
-- [POST /app/v1/client-groups/{client_group_id}/assignments/unassign - Client Group Unassign](https://developer.scalepad.com/reference/apipublicv1clientgroupmemberunassign)
-- [GET /app/v1/clients - List Clients](https://developer.scalepad.com/reference/apipublicv1clientlist)
-- [PATCH /app/v1/clients - Update Clients](https://developer.scalepad.com/reference/apipublicv1clientsupdate)
-- [POST /app/v1/clients - Create Client](https://developer.scalepad.com/reference/apipublicv1clientcreate)
-- [PUT /app/v1/clients/access-group - Update Client Access Group](https://developer.scalepad.com/reference/apipublicv1clientaccessgroupupdate)
-- [PUT /app/v1/clients/account-team - Assign Client Team Members](https://developer.scalepad.com/reference/apipublicv1clientteammemberassign)
-- [PUT /app/v1/clients/account-team/unassign - Unassign Client Team Members](https://developer.scalepad.com/reference/apipublicv1clientteammemberremove)
-- [GET /app/v1/clients/lookup - Search Clients](https://developer.scalepad.com/reference/apipublicv1clientslookup)
-- [PATCH /app/v1/clients/tags - Add or Remove Client Tags](https://developer.scalepad.com/reference/apipublicv1clientstagupdate)
-- [DELETE /app/v1/clients/{client_id} - Delete Client](https://developer.scalepad.com/reference/apipublicv1clientdelete)
-- [GET /app/v1/clients/{client_id} - Get Client](https://developer.scalepad.com/reference/apipublicv1clientget)
-- [PATCH /app/v1/clients/{client_id} - Update Client](https://developer.scalepad.com/reference/apipublicv1clientupdate)
-- [GET /app/v1/clients/{client_id}/authorization - Get Client Authorization](https://developer.scalepad.com/reference/apipublicv1clientauthorizationget)
-- [DELETE /app/v1/clients/{client_id}/contact/quoting - Clear Quoting Contact](https://developer.scalepad.com/reference/apipublicv1quotingcontactdelete)
-- [GET /app/v1/clients/{client_id}/contact/quoting - Get Quoting Contact](https://developer.scalepad.com/reference/apipublicv1quotingcontactget)
-- [PUT /app/v1/clients/{client_id}/contact/quoting - Assign Quoting Contact](https://developer.scalepad.com/reference/apipublicv1quotingcontactupdate)
-- [PUT /app/v1/clients/{client_id}/key-contacts - Assign Client Key Contacts](https://developer.scalepad.com/reference/apipublicv1clientkeycontactsassign)
-- [PUT /app/v1/clients/{client_id}/key-contacts/unassign - Unassign Client Key Contacts](https://developer.scalepad.com/reference/apipublicv1clientkeycontactsunassign)
-- [GET /app/v1/clients/{client_id}/mention-access - Get Client Mention Access](https://developer.scalepad.com/reference/apipublicv1clientmentionaccessget)
-- [GET /app/v1/clients/{client_id}/settings - Get Client Settings](https://developer.scalepad.com/reference/apipublicv1clientsettingsget)
-- [PUT /app/v1/clients/{client_id}/tags - Update Client Tags](https://developer.scalepad.com/reference/apipublicv1clienttagupdate)
-- [GET /app/v1/clients/{client_id}/types - List Client Types](https://developer.scalepad.com/reference/apipublicv1clienttypeslist)
-- [GET /app/v1/clients/{client_id}/types/{id} - Get Client Type](https://developer.scalepad.com/reference/apipublicv1clienttypeget)
-- [DELETE /app/v1/clients/{client_id}/types/{id}/replacement - Clear client asset type replacement settings](https://developer.scalepad.com/reference/apipublicv1clienttypereplacementdelete)
-- [PATCH /app/v1/clients/{client_id}/types/{id}/replacement - Patch client asset type replacement settings](https://developer.scalepad.com/reference/apipublicv1clienttypereplacementpatch)
-- [GET /app/v1/comments - List Comments](https://developer.scalepad.com/reference/apipublicv1commentlist)
-- [POST /app/v1/comments - Create Comment](https://developer.scalepad.com/reference/apipublicv1commentcreate)
-- [DELETE /app/v1/comments/{comment_id} - Delete Comment or reply](https://developer.scalepad.com/reference/apipublicv1commentdelete)
-- [PATCH /app/v1/comments/{comment_id} - Update Comment](https://developer.scalepad.com/reference/apipublicv1commentupdate)
-- [PUT /app/v1/comments/{comment_id}/reactions/add - Add Comment reaction](https://developer.scalepad.com/reference/apipublicv1commentreactionadd)
-- [PUT /app/v1/comments/{comment_id}/reactions/remove - Remove Comment reaction](https://developer.scalepad.com/reference/apipublicv1commentreactionremove)
-- [GET /app/v1/comments/{comment_id}/replies - List Comment replies](https://developer.scalepad.com/reference/apipublicv1commentreplylist)
-- [POST /app/v1/comments/{comment_id}/replies - Create Comment reply](https://developer.scalepad.com/reference/apipublicv1commentreplycreate)
-- [GET /app/v1/contacts - List Contacts](https://developer.scalepad.com/reference/apipublicv1contactslist)
-- [PATCH /app/v1/contacts - Update Contact Visibility](https://developer.scalepad.com/reference/apipublicv1contactsupdate)
-- [POST /app/v1/contacts - Create Contact](https://developer.scalepad.com/reference/apipublicv1contactcreate)
-- [GET /app/v1/contacts/summary - Get Contact Summary](https://developer.scalepad.com/reference/apipublicv1contactssummaryget)
-- [GET /app/v1/contacts/{contact_id} - Get Contact](https://developer.scalepad.com/reference/apipublicv1contactget)
-- [PUT /app/v1/contacts/{contact_id}/hidden-status - Update Contact Hidden Status](https://developer.scalepad.com/reference/apipublicv1contacthiddenstatusupdate)
-- [GET /app/v1/entity-history - List Entity History](https://developer.scalepad.com/reference/apipublicv1entityhistorylist)
-- [GET /app/v1/featurebase/updates - List Featurebase Updates](https://developer.scalepad.com/reference/apiv1featurebaseupdateslist)
-- [POST /app/v1/featurebase/updates/read - Read Featurebase Updates](https://developer.scalepad.com/reference/apiv1featurebaseupdatesread)
-- [GET /app/v1/inbox/notifications - List Inbox Notifications](https://developer.scalepad.com/reference/apipublicv1inboxnotificationlist)
-- [POST /app/v1/inbox/notifications/read-all - Mark All Inbox Notifications Read](https://developer.scalepad.com/reference/apipublicv1inboxnotificationreadall)
-- [GET /app/v1/inbox/notifications/unread-count - Get Inbox Unread Count](https://developer.scalepad.com/reference/apipublicv1inboxnotificationunreadcountget)
-- [POST /app/v1/inbox/notifications/{inbox_notification_id}/health-input - Record Inbox Health Input](https://developer.scalepad.com/reference/apipublicv1inboxhealthinputrecord)
-- [POST /app/v1/inbox/notifications/{inbox_notification_id}/read - Mark Inbox Notification Read](https://developer.scalepad.com/reference/apipublicv1inboxnotificationread)
-- [POST /app/v1/inbox/notifications/{inbox_notification_id}/replies - Reply to Inbox Notification](https://developer.scalepad.com/reference/apipublicv1inboxnotificationreplycreate)
-- [GET /app/v1/inbox/notifications/{inbox_notification_id}/resolve - Resolve Inbox Notification Destination](https://developer.scalepad.com/reference/apipublicv1inboxnotificationresolve)
-- [GET /app/v1/inbox/settings - Get Inbox Settings](https://developer.scalepad.com/reference/apipublicv1inboxsettingsget)
-- [POST /app/v1/inbox/settings/update - Update Inbox Settings](https://developer.scalepad.com/reference/apipublicv1inboxsettingsupdate)
-- [GET /app/v1/members/lookup - Search Members](https://developer.scalepad.com/reference/apiv1memberslookup)
-- [GET /app/v1/permissions - List permissions](https://developer.scalepad.com/reference/apipublicv1permissionlist)
-- [POST /app/v1/rich-text/files - Upload Rich-Text Image](https://developer.scalepad.com/reference/apipublicv1richtextfilescreate)
-- [GET /app/v1/rich-text/files/{rich_text_file_id} - Get Rich-Text Image](https://developer.scalepad.com/reference/apipublicv1richtextfilesget)
-- [GET /app/v1/roles - List Role](https://developer.scalepad.com/reference/apipublicv1rolelist)
-- [POST /app/v1/roles - Create Role](https://developer.scalepad.com/reference/apipublicv1rolecreate)
-- [PUT /app/v1/roles/{role_id} - Update Role](https://developer.scalepad.com/reference/apipublicv1roleupdate)
-- [PUT /app/v1/saved-view-defaults/{key} - Set Saved view default](https://developer.scalepad.com/reference/apipublicv1savedviewdefaultset)
-- [GET /app/v1/saved-views - List Saved views](https://developer.scalepad.com/reference/apipublicv1savedviewlist)
-- [POST /app/v1/saved-views - Create Saved view](https://developer.scalepad.com/reference/apipublicv1savedviewcreate)
-- [DELETE /app/v1/saved-views/{saved_view_id} - Delete Saved view](https://developer.scalepad.com/reference/apipublicv1savedviewdelete)
-- [PATCH /app/v1/saved-views/{saved_view_id} - Update Saved view](https://developer.scalepad.com/reference/apipublicv1savedviewupdate)
-- [POST /app/v1/search - Search Launchpad](https://developer.scalepad.com/reference/apipublicv1accountsearch)
-- [GET /app/v1/segments - List Segments](https://developer.scalepad.com/reference/apipublicv1segmentslist)
-- [GET /app/v1/sites - List Sites](https://developer.scalepad.com/reference/apipublicv1siteslist)
-- [DELETE /app/v1/sites/{child_site_id}/link - Unlink Site](https://developer.scalepad.com/reference/apipublicv1siteslinkdelete)
-- [POST /app/v1/sites/{child_site_id}/link - Link Site](https://developer.scalepad.com/reference/apipublicv1siteslinkcreate)
-- [GET /app/v1/sites/{site_id} - Get Site](https://developer.scalepad.com/reference/apipublicv1sitesget)
-- [GET /app/v1/tags - List Tags](https://developer.scalepad.com/reference/apipublicv1taglist)
-- [POST /app/v1/tags - Create Tag](https://developer.scalepad.com/reference/apipublicv1tagcreate)
-- [DELETE /app/v1/tags/{tag_id} - Delete Tag](https://developer.scalepad.com/reference/apipublicv1tagdelete)
-- [PUT /app/v1/tags/{tag_id} - Update Tag](https://developer.scalepad.com/reference/apipublicv1tagupdate)
-- [GET /app/v1/task-templates - List Task Templates](https://developer.scalepad.com/reference/apipublicv1tasktemplatelist)
-- [POST /app/v1/task-templates - Create Task Template](https://developer.scalepad.com/reference/apipublicv1tasktemplatecreate)
-- [DELETE /app/v1/task-templates/{task_template_id} - Delete Task Template](https://developer.scalepad.com/reference/apipublicv1tasktemplatedelete)
-- [GET /app/v1/task-templates/{task_template_id} - Get Task Template](https://developer.scalepad.com/reference/apipublicv1tasktemplateget)
-- [PUT /app/v1/task-templates/{task_template_id} - Update Task Template](https://developer.scalepad.com/reference/apipublicv1tasktemplateupdate)
-- [POST /app/v1/task-templates/{task_template_id}/duplicate - Duplicate Task Template](https://developer.scalepad.com/reference/apipublicv1tasktemplateduplicate)
-- [GET /app/v1/tasks - List Tasks](https://developer.scalepad.com/reference/apipublicv1tasklist)
-- [POST /app/v1/tasks - Create Task](https://developer.scalepad.com/reference/apipublicv1taskcreate)
-- [DELETE /app/v1/tasks/{action_item_id}/ticket - Unlink the PSA ticket from a task](https://developer.scalepad.com/reference/apipublicv1taskticketunlink)
-- [GET /app/v1/tasks/{action_item_id}/ticket - Get the linked PSA ticket state for a task](https://developer.scalepad.com/reference/apipublicv1taskticketget)
-- [POST /app/v1/tasks/{action_item_id}/ticket - Create and Link a Ticket to a Task](https://developer.scalepad.com/reference/apipublicv1taskticketcreate)
-- [PUT /app/v1/tasks/{action_item_id}/ticket - Attach Existing Task Ticket](https://developer.scalepad.com/reference/apipublicv1taskticketattach)
-- [DELETE /app/v1/tasks/{id} - Delete Task](https://developer.scalepad.com/reference/apipublicv1taskdelete)
-- [GET /app/v1/tasks/{id} - Get Task](https://developer.scalepad.com/reference/apipublicv1taskget)
-- [PUT /app/v1/tasks/{id} - Update Task](https://developer.scalepad.com/reference/apipublicv1taskupdate)
-- [POST /app/v1/tasks/{id}/assignees/contacts - Assign a client contact to a task](https://developer.scalepad.com/reference/apipublicv1taskcontactassigneeadd)
-- [DELETE /app/v1/tasks/{id}/assignees/contacts/{contact_id} - Remove a client contact from a task](https://developer.scalepad.com/reference/apipublicv1taskcontactassigneeremove)
-- [PUT /app/v1/tasks/{id}/completion-status - Update Task Completion Status](https://developer.scalepad.com/reference/apipublicv1taskmarkcompleted)
-- [PUT /app/v1/tasks/{id}/pin - Update Task Pin Status](https://developer.scalepad.com/reference/apipublicv1taskpin)
-- [POST /app/v1/tasks/{id}/reposition - Reposition Task](https://developer.scalepad.com/reference/apipublicv1taskreposition)
-- [GET /app/v1/user/{user_id} - Get User](https://developer.scalepad.com/reference/apipublicv1userget)
-- [PATCH /app/v1/user/{user_id} - Update the authenticated user preference.](https://developer.scalepad.com/reference/apipublicv1userpatch)
-- [GET /app/v1/users - List Active Users](https://developer.scalepad.com/reference/apipublicv1userlist)
-- [GET /app/v1/users/manage - List managed users](https://developer.scalepad.com/reference/apipublicv1usermanagelist)
-- [POST /app/v1/users/manage - Grant Lifecycle Manager access](https://developer.scalepad.com/reference/apipublicv1usermanagegrant)
-- [PUT /app/v1/users/manage/revoke - Revoke access from managed users](https://developer.scalepad.com/reference/apipublicv1usermanagerevoke)
-- [GET /app/v1/users/{user_id}/account-team-assignments - List user account-team assignments](https://developer.scalepad.com/reference/apipublicv1userteamassignmentslist)
-- [GET /app/v1/users/{user_id}/client-access - Get user client access](https://developer.scalepad.com/reference/apipublicv1userclientaccessget)
-- [GET /app/v1/users/{user_id}/permissions - Get user permissions](https://developer.scalepad.com/reference/apipublicv1userpermissionsget)
-- [PUT /app/v1/users/{user_id}/permissions - Update user permissions](https://developer.scalepad.com/reference/apipublicv1userpermissionsupdate)
-- [GET /app/v1/verticals - List Verticals](https://developer.scalepad.com/reference/apipublicv1verticalslist)
-- [POST /app/v1/verticals - Create Vertical](https://developer.scalepad.com/reference/apipublicv1verticalscreate)
-- [DELETE /app/v1/verticals/{vertical_id} - Delete Vertical](https://developer.scalepad.com/reference/apipublicv1verticalsdelete)
-- [PUT /app/v1/verticals/{vertical_id} - Update Vertical](https://developer.scalepad.com/reference/apipublicv1verticalsupdate)
-
-### ScalePad CS API
-- [GET /cs/v1/meeting-policies/{meeting_policy_id} - Get Meeting Policy](https://developer.scalepad.com/reference/apipublicv1meetingpolicyget)
-
-## Changed (5)
-### Backup Radar API
-- [GET /backup-radar/v3/clients/devices - List backup devices](https://developer.scalepad.com/reference/getv3clientsdevices)
-  - param added: `query:filter[client.id]`
-  - `200` response field added: `data[].client.id`, `data[].mac_addresses`, `data[].serial_number`
-  - `200` response field removed: `data[].client.client_id`
-  - description: “…`device_name`, and the `client` `name`/`client_id`) are null.” → “…`device_name`, and the `client` `name`/`id`) are null.”
-  - request/response examples updated
-- [GET /backup-radar/v3/clients/health - List clients and their backup health](https://developer.scalepad.com/reference/getv3clientshealth)
-  - param added: `query:filter[client.id]`
-  - `200` response field added: `data[].client.id`
-  - `200` response field removed: `data[].client.client_id`
-  - request/response examples updated
-- [GET /backup-radar/v3/clients/{id}/health - Get backup health for a single client](https://developer.scalepad.com/reference/getv3clienthealth)
-  - `200` response field added: `client.id`
-  - `200` response field removed: `client.client_id`
-  - description: “…the **ScalePad client ID** (`client_id` in list responses).” → “…the **ScalePad client ID** (`client.id` in list responses).”
-  - request/response examples updated
-
-### Core API
-- [POST /core/v1/contacts - List Contacts](https://developer.scalepad.com/reference/list-contacts-1)
-  - other OpenAPI changes in `operation`
-- [POST /core/v1/members - List Members](https://developer.scalepad.com/reference/list-members-1)
-  - other OpenAPI changes in `operation`
+### Quoter API
+- [GET /v1/quotes - List Quotes](https://developer.scalepad.com/reference/listquotes)
+  - param added: `query:filter[has_client_id]`
+  - `200` response field `data[].upfront_margin_decimal`: now nullable, description reworded
+  - `200` response field description reworded: `data[].annual_margin_decimal`, `data[].monthly_margin_decimal`, `data[].one_time_margin_decimal`, `data[].quarterly_margin_decimal`, `data[].semi_annual_margin_decimal`
+- [POST /v1/quotes - Create Quote](https://developer.scalepad.com/reference/createquote)
+  - request field description reworded: `content_blocks`, `cover_page`, `expired_at`, `template_id`
+  - responses added: `503`
+  - `201` response field added: `acceptance_enabled`, `acceptance_has_terms`, `acceptance_terms`
+  - `201` response field `sections[].line_items[].totals.annual.margin_decimal`: description added
+  - `201` response field `sections[].line_items[].totals.monthly.margin_decimal`: description added
+  - `201` response field `sections[].line_items[].totals.one_time.margin_decimal`: description added
+  - `201` response field `sections[].line_items[].totals.quarterly.margin_decimal`: description added
+  - `201` response field `sections[].line_items[].totals.semi_annual.margin_decimal`: description added
+  - `201` response field `sections[].line_items[].totals.upfront.margin_decimal`: description added
+  - `201` response field `sections[].totals.annual.margin_decimal`: description added
+  - `201` response field `sections[].totals.monthly.margin_decimal`: description added
+  - `201` response field `sections[].totals.one_time.margin_decimal`: description added
+  - `201` response field `sections[].totals.quarterly.margin_decimal`: description added
+  - `201` response field `sections[].totals.semi_annual.margin_decimal`: description added
+  - `201` response field `sections[].totals.upfront.margin_decimal`: description added
+  - `201` response field `totals.annual.margin_decimal`: description added
+  - `201` response field `totals.monthly.margin_decimal`: description added
+  - `201` response field `totals.one_time.margin_decimal`: description added
+  - `201` response field `totals.quarterly.margin_decimal`: description added
+  - `201` response field `totals.semi_annual.margin_decimal`: description added
+  - `201` response field `totals.upfront.margin_decimal`: description added
+  - `201` response field description reworded: `expired_at`, `sections[].line_items[].options[].values[].margin_decimal`, `sections[].line_items[].unit_margin_decimal`, `sections[].line_items[].unit_margin_percentage`, `template_id`
+  - `201` response description reworded
+- [PATCH /v1/quotes/{quote_id} - Patch Quote](https://developer.scalepad.com/reference/patchquote)
+  - request field added: `acceptance_enabled`, `acceptance_has_terms`, `acceptance_terms`, `pricing_split_order`
+  - request field description reworded: `expired_at`
+  - responses added: `503`
+  - description: “…`currency_iso`, `owner`, `contact`, `recurring_interval`, `billing_address` and `billing…” → “…`currency_iso`, `owner`, `contact`, `recurring_interval`, `pricing_split_order`, `accept…”
+- [POST /v1/quotes/{quote_id}/publish - Publish Quote](https://developer.scalepad.com/reference/publishquote)
+  - `422` response description reworded
+  - description: “…it was left unset. The quote's contact must have a first name, a last name, a well-forme…” → “…it was left unset. Response body matches `GET…”
+- [POST /v1/quotes/{quote_id}/sections - Create Quote Sections](https://developer.scalepad.com/reference/createquotesections)
+  - `201` response field added: `acceptance_enabled`, `acceptance_has_terms`, `acceptance_terms`
+  - `201` response field `sections[].line_items[].totals.annual.margin_decimal`: description added
+  - `201` response field `sections[].line_items[].totals.monthly.margin_decimal`: description added
+  - `201` response field `sections[].line_items[].totals.one_time.margin_decimal`: description added
+  - `201` response field `sections[].line_items[].totals.quarterly.margin_decimal`: description added
+  - `201` response field `sections[].line_items[].totals.semi_annual.margin_decimal`: description added
+  - `201` response field `sections[].line_items[].totals.upfront.margin_decimal`: description added
+  - `201` response field `sections[].totals.annual.margin_decimal`: description added
+  - `201` response field `sections[].totals.monthly.margin_decimal`: description added
+  - `201` response field `sections[].totals.one_time.margin_decimal`: description added
+  - `201` response field `sections[].totals.quarterly.margin_decimal`: description added
+  - `201` response field `sections[].totals.semi_annual.margin_decimal`: description added
+  - `201` response field `sections[].totals.upfront.margin_decimal`: description added
+  - `201` response field `totals.annual.margin_decimal`: description added
+  - `201` response field `totals.monthly.margin_decimal`: description added
+  - `201` response field `totals.one_time.margin_decimal`: description added
+  - `201` response field `totals.quarterly.margin_decimal`: description added
+  - `201` response field `totals.semi_annual.margin_decimal`: description added
+  - `201` response field `totals.upfront.margin_decimal`: description added
+  - `201` response field description reworded: `expired_at`, `sections[].line_items[].options[].values[].margin_decimal`, `sections[].line_items[].unit_margin_decimal`, `sections[].line_items[].unit_margin_percentage`, `template_id`
+- [POST /v1/quotes/{quote_id}/sections/{section_id}/line-items - Create Quote Line Items](https://developer.scalepad.com/reference/createquotelineitems)
+  - request field description reworded: `[].category`, `[].unit_cost_decimal`
+  - `201` response field added: `acceptance_enabled`, `acceptance_has_terms`, `acceptance_terms`
+  - `201` response field `sections[].line_items[].totals.annual.margin_decimal`: description added
+  - `201` response field `sections[].line_items[].totals.monthly.margin_decimal`: description added
+  - `201` response field `sections[].line_items[].totals.one_time.margin_decimal`: description added
+  - `201` response field `sections[].line_items[].totals.quarterly.margin_decimal`: description added
+  - `201` response field `sections[].line_items[].totals.semi_annual.margin_decimal`: description added
+  - `201` response field `sections[].line_items[].totals.upfront.margin_decimal`: description added
+  - `201` response field `sections[].totals.annual.margin_decimal`: description added
+  - `201` response field `sections[].totals.monthly.margin_decimal`: description added
+  - `201` response field `sections[].totals.one_time.margin_decimal`: description added
+  - `201` response field `sections[].totals.quarterly.margin_decimal`: description added
+  - `201` response field `sections[].totals.semi_annual.margin_decimal`: description added
+  - `201` response field `sections[].totals.upfront.margin_decimal`: description added
+  - `201` response field `totals.annual.margin_decimal`: description added
+  - `201` response field `totals.monthly.margin_decimal`: description added
+  - `201` response field `totals.one_time.margin_decimal`: description added
+  - `201` response field `totals.quarterly.margin_decimal`: description added
+  - `201` response field `totals.semi_annual.margin_decimal`: description added
+  - `201` response field `totals.upfront.margin_decimal`: description added
+  - `201` response field description reworded: `expired_at`, `sections[].line_items[].options[].values[].margin_decimal`, `sections[].line_items[].unit_margin_decimal`, `sections[].line_items[].unit_margin_percentage`, `template_id`
+- [PATCH /v1/quotes/{quote_id}/sections/{section_id}/line-items/{line_item_id} - Patch Quote Line Item](https://developer.scalepad.com/reference/patchquotesectionlineitem)
+  - request field `unit_cost_decimal`: now nullable, description reworded
+  - request field description reworded: `category`
+  - description: “…quote returns 409. Nested objects + `recurring_interval` are tri-state: omit…” → “…quote returns 409. Nested objects, `recurring_interval` and `unit_cost_decimal` are…” (+1 more edit)
+- [POST /v1/quotes/{quote_id}/send - Send Quote](https://developer.scalepad.com/reference/sendquote)
+  - request field description reworded: `bcc`, `cc`
+  - `202` response field added: `acceptance_enabled`, `acceptance_has_terms`, `acceptance_terms`
+  - `202` response field `sections[].line_items[].totals.annual.margin_decimal`: description added
+  - `202` response field `sections[].line_items[].totals.monthly.margin_decimal`: description added
+  - `202` response field `sections[].line_items[].totals.one_time.margin_decimal`: description added
+  - `202` response field `sections[].line_items[].totals.quarterly.margin_decimal`: description added
+  - `202` response field `sections[].line_items[].totals.semi_annual.margin_decimal`: description added
+  - `202` response field `sections[].line_items[].totals.upfront.margin_decimal`: description added
+  - `202` response field `sections[].totals.annual.margin_decimal`: description added
+  - `202` response field `sections[].totals.monthly.margin_decimal`: description added
+  - `202` response field `sections[].totals.one_time.margin_decimal`: description added
+  - `202` response field `sections[].totals.quarterly.margin_decimal`: description added
+  - `202` response field `sections[].totals.semi_annual.margin_decimal`: description added
+  - `202` response field `sections[].totals.upfront.margin_decimal`: description added
+  - `202` response field `totals.annual.margin_decimal`: description added
+  - `202` response field `totals.monthly.margin_decimal`: description added
+  - `202` response field `totals.one_time.margin_decimal`: description added
+  - `202` response field `totals.quarterly.margin_decimal`: description added
+  - `202` response field `totals.semi_annual.margin_decimal`: description added
+  - `202` response field `totals.upfront.margin_decimal`: description added
+  - `202` response field description reworded: `expired_at`, `sections[].line_items[].options[].values[].margin_decimal`, `sections[].line_items[].unit_margin_decimal`, `sections[].line_items[].unit_margin_percentage`, `template_id`
