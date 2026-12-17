@@ -1,43 +1,887 @@
-# ScalePad developer docs: changes detected 2026-12-10 08:10 UTC
+# ScalePad developer docs: changes detected 2026-12-17 22:43 UTC
 
-Tracking 914 endpoints at https://developer.scalepad.com. **0 added · 0 removed · 7 changed**
+Tracking 982 endpoints at https://developer.scalepad.com. **69 added · 1 removed · 152 changed**
 
-## Changes across many endpoints (1)
-- no longer deprecated - **7 endpoints** (ControlMap API)
-
-## Endpoint-specific changes (7)
+## Added (69)
 ### ControlMap API
-- [POST /controlmap/v1/clients/{client_id}/evidences/{evidence_id}/documents/signed-url - Create Evidence Request and Generate Signed URLs for Documents](https://developer.scalepad.com/reference/09_evidenceapi-1)
-  - route changed: `None None` → `POST /controlmap/v1/clients/{client_id}/evidences/{evidence_id}/documents/signed-url`
-  - params added: `path:client_id*`, `path:evidence_id*`
-  - request fields added: `[].file_name`, `[].file_size_bytes`
-  - responses added: `201`, `400`, `401`, `404`, `500`
-- [POST /controlmap/v1/clients/{client_id}/frameworks/{framework_id}/objectives/{objective_id}/mappings - Create Client's Objective Crosswalk](https://developer.scalepad.com/reference/03_createclientobjectivecrosswalk)
-  - route changed: `None None` → `POST /controlmap/v1/clients/{client_id}/frameworks/{framework_id}/objectives/{objective_id}/mappings`
-  - params added: `path:client_id*`, `path:framework_id*`, `path:objective_id*`
-  - request fields added: `crosswalk`
-  - responses added: `204`, `400`, `401`, `404`, `500`
-- [POST /controlmap/v1/clients/{client_id}/frameworks/{framework_id}/objectives/{objective_id}/mappings/bulk-delete - Delete Client's Objective Crosswalk](https://developer.scalepad.com/reference/04_deleteclientobjectivecrosswalk)
-  - route changed: `None None` → `POST /controlmap/v1/clients/{client_id}/frameworks/{framework_id}/objectives/{objective_id}/mappings/bulk-delete`
-  - params added: `path:client_id*`, `path:framework_id*`, `path:objective_id*`
-  - request fields added: `crosswalk`
-  - responses added: `204`, `400`, `401`, `404`, `500`
+- [POST /controlmap/v1/clients/{client_id}/asset-types - Create Client Asset Type](https://developer.scalepad.com/reference/createclientassettype)
+- [POST /controlmap/v1/clients/{client_id}/asset-types/search - Search Client Asset Types](https://developer.scalepad.com/reference/searchclientassettypes)
+- [DELETE /controlmap/v1/clients/{client_id}/asset-types/{asset_type_id} - Delete Client Asset Type](https://developer.scalepad.com/reference/deleteclientassettype)
+- [GET /controlmap/v1/clients/{client_id}/asset-types/{asset_type_id} - Get Client Asset Type](https://developer.scalepad.com/reference/getclientassettype)
+- [PATCH /controlmap/v1/clients/{client_id}/asset-types/{asset_type_id} - Update Client Asset Type](https://developer.scalepad.com/reference/updateclientassettype)
+- [GET /controlmap/v1/clients/{client_id}/asset-types/{asset_type_id}/mappings - List Asset Type Mappings](https://developer.scalepad.com/reference/listclientassettypemappings)
+- [POST /controlmap/v1/clients/{client_id}/asset-types/{asset_type_id}/mappings - Link Asset Type Resources](https://developer.scalepad.com/reference/addclientassettypemappings)
+- [POST /controlmap/v1/clients/{client_id}/asset-types/{asset_type_id}/mappings/bulk-delete - Unlink Asset Type Resources](https://developer.scalepad.com/reference/removeclientassettypemappings)
+- [POST /controlmap/v1/clients/{client_id}/assets - Create Client Asset](https://developer.scalepad.com/reference/createclientasset)
+- [POST /controlmap/v1/clients/{client_id}/assets/search - Search Client Assets](https://developer.scalepad.com/reference/searchclientassets)
+- [DELETE /controlmap/v1/clients/{client_id}/assets/{asset_id} - Delete Client Asset](https://developer.scalepad.com/reference/deleteclientasset)
+- [GET /controlmap/v1/clients/{client_id}/assets/{asset_id} - Get Client Asset](https://developer.scalepad.com/reference/getclientasset)
+- [PATCH /controlmap/v1/clients/{client_id}/assets/{asset_id} - Update Client Asset](https://developer.scalepad.com/reference/updateclientasset)
+- [GET /controlmap/v1/clients/{client_id}/assets/{asset_id}/mappings - List Asset Mappings](https://developer.scalepad.com/reference/listclientassetmappings)
+- [POST /controlmap/v1/clients/{client_id}/assets/{asset_id}/mappings - Link Asset Resources](https://developer.scalepad.com/reference/addclientassetmappings)
+- [POST /controlmap/v1/clients/{client_id}/assets/{asset_id}/mappings/bulk-delete - Unlink Asset Resources](https://developer.scalepad.com/reference/removeclientassetmappings)
+- [DELETE /controlmap/v1/clients/{client_id}/evidence-requests/{evidence_request_id}/documents/{document_id}/ai-analysis - Delete Evidence Document AI Analysis](https://developer.scalepad.com/reference/deleteevidencedocumentaianalysis)
+- [PUT /controlmap/v1/clients/{client_id}/evidence-requests/{evidence_request_id}/documents/{document_id}/ai-analysis - Write Evidence Document AI Analysis](https://developer.scalepad.com/reference/writeevidencedocumentaianalysis)
+- [PATCH /controlmap/v1/clients/{client_id}/evidence-requests/{evidence_request_id}/documents/{document_id}/analysis-notes - Update Evidence Document Analysis Notes](https://developer.scalepad.com/reference/updateevidencedocumentanalysisnotes)
+- [PATCH /controlmap/v1/clients/{client_id}/evidences/{evidence_id}/ai-analysis-settings - Update Evidence AI Analysis Settings](https://developer.scalepad.com/reference/updateevidenceaianalysissettings)
+- [GET /controlmap/v1/clients/{client_id}/frameworks - List Assigned Client Frameworks](https://developer.scalepad.com/reference/listclientframeworks)
+- [GET /controlmap/v1/clients/{client_id}/frameworks/{framework_id} - Get Assigned Client Framework](https://developer.scalepad.com/reference/getclientframework)
+- [POST /controlmap/v1/clients/{client_id}/objectives/{objective_id}/mappings - Map Entities to Client Objective](https://developer.scalepad.com/reference/mapentitiestoclientobjective)
+- [POST /controlmap/v1/clients/{client_id}/objectives/{objective_id}/mappings/bulk-delete - Unmap Entities from Client Objective](https://developer.scalepad.com/reference/unmapentitiesfromclientobjective)
+- [GET /controlmap/v1/clients/{client_id}/trust-portal-access-requests - List Trust Center Access Requests](https://developer.scalepad.com/reference/listclienttrustportalaccessrequests)
+- [GET /controlmap/v1/clients/{client_id}/trust-portal-access-requests/{request_id} - Get Trust Center Access Request](https://developer.scalepad.com/reference/getclienttrustportalaccessrequest)
+- [POST /controlmap/v1/clients/{client_id}/trust-portal-access-requests/{request_id}/decision - Review Trust Center Access Request](https://developer.scalepad.com/reference/decideclienttrustportalaccessrequest)
+- [GET /controlmap/v1/clients/{client_id}/trust-portal-faq-library - List Trust Center FAQ Library](https://developer.scalepad.com/reference/listclienttrustportalfaqlibrary)
+- [POST /controlmap/v1/clients/{client_id}/trust-portals - Create Trust Center](https://developer.scalepad.com/reference/createclienttrustportal)
+- [POST /controlmap/v1/clients/{client_id}/trust-portals/search - Search Trust Centers](https://developer.scalepad.com/reference/listclienttrustportals)
+- [DELETE /controlmap/v1/clients/{client_id}/trust-portals/{trust_portal_id} - Delete Trust Center](https://developer.scalepad.com/reference/deleteclienttrustportal)
+- [GET /controlmap/v1/clients/{client_id}/trust-portals/{trust_portal_id} - Get Trust Center](https://developer.scalepad.com/reference/getclienttrustportal)
+- [PATCH /controlmap/v1/clients/{client_id}/trust-portals/{trust_portal_id} - Update Trust Center](https://developer.scalepad.com/reference/updateclienttrustportal)
+- [PUT /controlmap/v1/clients/{client_id}/trust-portals/{trust_portal_id}/custom-content - Update Trust Center Custom Content](https://developer.scalepad.com/reference/saveclienttrustportalcustomcontent)
+- [POST /controlmap/v1/clients/{client_id}/trust-portals/{trust_portal_id}/documents - Upload Trust Center Document](https://developer.scalepad.com/reference/uploadclienttrustportaldocument)
+- [POST /controlmap/v1/clients/{client_id}/trust-portals/{trust_portal_id}/documents/complete-upload - Complete Trust Center Document Upload](https://developer.scalepad.com/reference/completeclienttrustportaldocumentupload)
+- [POST /controlmap/v1/clients/{client_id}/trust-portals/{trust_portal_id}/documents/signed-url - Prepare Trust Center Document Upload](https://developer.scalepad.com/reference/prepareclienttrustportaldocumentupload)
+- [POST /controlmap/v1/clients/{client_id}/trust-portals/{trust_portal_id}/documents/watermark - Update Document Watermarks](https://developer.scalepad.com/reference/updateclienttrustportaldocumentwatermarks)
+- [GET /controlmap/v1/clients/{client_id}/trust-portals/{trust_portal_id}/documents/{document_ref}/content - Download Trust Center Document](https://developer.scalepad.com/reference/getclienttrustportaldocumentcontent)
+- [GET /controlmap/v1/clients/{client_id}/trust-portals/{trust_portal_id}/faqs - List Trust Center FAQs](https://developer.scalepad.com/reference/listclienttrustportalfaqs)
+- [POST /controlmap/v1/clients/{client_id}/trust-portals/{trust_portal_id}/faqs - Create Trust Center FAQ](https://developer.scalepad.com/reference/createclienttrustportalfaq)
+- [PATCH /controlmap/v1/clients/{client_id}/trust-portals/{trust_portal_id}/faqs/{faq_library_id} - Update Trust Center FAQ](https://developer.scalepad.com/reference/updateclienttrustportalfaq)
+- [GET /controlmap/v1/clients/{client_id}/trust-portals/{trust_portal_id}/mappings - List Trust Center Resources](https://developer.scalepad.com/reference/listclienttrustportalmappings)
+- [POST /controlmap/v1/clients/{client_id}/trust-portals/{trust_portal_id}/mappings - Add Trust Center Mappings](https://developer.scalepad.com/reference/mapentitiestotrustportal)
+- [POST /controlmap/v1/clients/{client_id}/trust-portals/{trust_portal_id}/mappings/bulk-delete - Remove Trust Center Mappings](https://developer.scalepad.com/reference/unmapentitiesfromtrustportal)
+- [POST /controlmap/v1/clients/{client_id}/trust-portals/{trust_portal_id}/publish - Publish Trust Center](https://developer.scalepad.com/reference/publishclienttrustportal)
+- [GET /controlmap/v1/clients/{client_id}/trust-portals/{trust_portal_id}/recipients - List Trust Center Recipients](https://developer.scalepad.com/reference/listclienttrustportalrecipients)
+- [DELETE /controlmap/v1/clients/{client_id}/trust-portals/{trust_portal_id}/recipients/{recipient_id} - Revoke Recipient Access](https://developer.scalepad.com/reference/revokeclienttrustportalrecipient)
+- [PATCH /controlmap/v1/clients/{client_id}/trust-portals/{trust_portal_id}/recipients/{recipient_id} - Update Recipient Access Expiry](https://developer.scalepad.com/reference/updateclienttrustportalrecipientexpiry)
+- [POST /controlmap/v1/clients/{client_id}/trust-portals/{trust_portal_id}/security-links - Add Trust Center Security Link](https://developer.scalepad.com/reference/createclienttrustportalsecuritylink)
+- [POST /controlmap/v1/clients/{client_id}/trust-portals/{trust_portal_id}/share - Share Trust Center](https://developer.scalepad.com/reference/shareclienttrustportal)
+- [PATCH /controlmap/v1/clients/{client_id}/trust-portals/{trust_portal_id}/subprocessors/{vendor_code} - Update Trust Center Subprocessor](https://developer.scalepad.com/reference/updateclienttrustportalsubprocessor)
+- [GET /controlmap/v1/clients/{client_id}/work/my - Get My Work](https://developer.scalepad.com/reference/getclientmywork)
+- [GET /controlmap/v1/controls - List Controls](https://developer.scalepad.com/reference/getcontrols)
+- [POST /controlmap/v1/controls - Create Control](https://developer.scalepad.com/reference/createcontrol)
+- [GET /controlmap/v1/controls/{id} - Get Control](https://developer.scalepad.com/reference/getcontrolbyid)
+- [GET /controlmap/v1/governance - List Governance Documents](https://developer.scalepad.com/reference/getgovernancedocument)
+- [POST /controlmap/v1/governance - Create Governance Document](https://developer.scalepad.com/reference/creategovernancedocument)
+- [GET /controlmap/v1/governance/{id} - Get Governance Document](https://developer.scalepad.com/reference/getprocedure_1)
+- [PATCH /controlmap/v1/governance/{id} - Update Governance Document](https://developer.scalepad.com/reference/updategovernanceorprocedure_1)
+- [GET /controlmap/v1/policies - List Policies](https://developer.scalepad.com/reference/getpolicies)
+- [POST /controlmap/v1/policies - Create Policy](https://developer.scalepad.com/reference/createpolicy)
+- [GET /controlmap/v1/policies/{id} - Get Policy](https://developer.scalepad.com/reference/getpolicy)
+- [PATCH /controlmap/v1/policies/{id} - Update Policy](https://developer.scalepad.com/reference/updatepolicy)
+- [PUT /controlmap/v1/policies/{id}/sections - Create or Update Policy Section](https://developer.scalepad.com/reference/upsertpolicysection)
+- [POST /controlmap/v1/procedure - Create Procedure](https://developer.scalepad.com/reference/createprocedure)
+- [GET /controlmap/v1/procedures - List Procedures](https://developer.scalepad.com/reference/getprocedures)
+- [GET /controlmap/v1/procedures/{id} - Get Procedure](https://developer.scalepad.com/reference/getprocedure)
+- [PATCH /controlmap/v1/procedures/{id} - Update Procedure](https://developer.scalepad.com/reference/updategovernanceorprocedure)
+
+## Removed (1)
+### ControlMap API
+- [PATCH /controlmap/v1/clients/{client_id}/frameworks/{framework_id}/objectives/{objective_id} - Partially Update Client's Objective](https://developer.scalepad.com/reference/05_updateclientobjective)
+
+## Changes across many endpoints (60)
+- request/response examples updated - **142 endpoints** (ControlMap API ×133, Quoter API ×9)
+- API overview text (OpenAPI `info.description`) reworded - **133 endpoints** (ControlMap API)
+- authentication / security definition changed - **133 endpoints** (ControlMap API)
+- `400` response field `errors[].code`: description added - **128 endpoints** (ControlMap API)
+- `400` response field `errors[].detail`: description added - **128 endpoints** (ControlMap API)
+- `400` response field `errors[].title`: description added - **128 endpoints** (ControlMap API)
+- `400` response field `errors`: description added - **128 endpoints** (ControlMap API)
+- `404` response field `errors[].code`: description added - **125 endpoints** (ControlMap API)
+- `404` response field `errors[].detail`: description added - **125 endpoints** (ControlMap API)
+- `404` response field `errors[].title`: description added - **125 endpoints** (ControlMap API)
+- `404` response field `errors`: description added - **125 endpoints** (ControlMap API)
+- `401` response field `errors[].code`: description added - **121 endpoints** (ControlMap API)
+- `401` response field `errors[].detail`: description added - **121 endpoints** (ControlMap API)
+- `401` response field `errors[].title`: description added - **121 endpoints** (ControlMap API)
+- `401` response field `errors`: description added - **121 endpoints** (ControlMap API)
+- `500` response field `errors[].code`: description added - **120 endpoints** (ControlMap API)
+- `500` response field `errors[].detail`: description added - **120 endpoints** (ControlMap API)
+- `500` response field `errors[].title`: description added - **120 endpoints** (ControlMap API)
+- `500` response field `errors`: description added - **120 endpoints** (ControlMap API)
+- param description reworded: `path:client_id` - **79 endpoints** (ControlMap API)
+- responses added: `403` - **78 endpoints** (ControlMap API)
+- `403` response field `errors[].code`: description added - **40 endpoints** (ControlMap API)
+- `403` response field `errors[].detail`: description added - **40 endpoints** (ControlMap API)
+- `403` response field `errors[].title`: description added - **40 endpoints** (ControlMap API)
+- `403` response field `errors`: description added - **40 endpoints** (ControlMap API)
+- `403` response field added: `code`, `dateTime`, `message`, `resourceName`, `status`, `statusCode` +2 more - **31 endpoints** (ControlMap API)
+- `409` response field `errors[].code`: description added - **19 endpoints** (ControlMap API)
+- `409` response field `errors[].detail`: description added - **19 endpoints** (ControlMap API)
+- `409` response field `errors[].title`: description added - **19 endpoints** (ControlMap API)
+- `409` response field `errors`: description added - **19 endpoints** (ControlMap API)
+- responses added: `401`, `403` - **12 endpoints** (ControlMap API)
+- `200` response description reworded - **10 endpoints** (ControlMap API)
+- `401` response description reworded - **9 endpoints** (ControlMap API)
+- param `query:filter[client.name]`: constraints `pattern="^(eq|in):.+$"` → `none` - **9 endpoints** (ControlMap API)
+- param `query:filter[client.tenant_id]`: constraints `pattern="^(eq|in):.+$"` → `none` - **9 endpoints** (ControlMap API)
+- `404` response description reworded - **8 endpoints** (ControlMap API)
+- `500` response description reworded - **8 endpoints** (ControlMap API)
+- `204` response description reworded - **7 endpoints** (ControlMap API)
+- `200` response field `next_cursor`: now optional - **6 endpoints** (ControlMap API)
+- param description reworded: `path:client_id`, `path:framework_id`, `path:person_id` - **6 endpoints** (ControlMap API)
+- `200` response field `custom_fields.quote_acceptance[].value`: now nullable, description reworded - **5 endpoints** (Quoter API)
+- `200` response field `custom_fields.quote_creation[].value`: now nullable, description reworded - **5 endpoints** (Quoter API)
+- `200` response field `sections[].line_items[].integration.name`: enum values added `autotask`, description reworded - **5 endpoints** (Quoter API)
+- `200` response field `sections[].line_items[].totals.annual.discounted_subtotal_decimal`: description added - **5 endpoints** (Quoter API)
+- `200` response field `sections[].line_items[].totals.annual.subtotal_decimal`: description added - **5 endpoints** (Quoter API)
+- `200` response field `sections[].line_items[].totals.monthly.discounted_subtotal_decimal`: description added - **5 endpoints** (Quoter API)
+- `200` response field `sections[].line_items[].totals.monthly.subtotal_decimal`: description added - **5 endpoints** (Quoter API)
+- `200` response field `sections[].line_items[].totals.one_time.discounted_subtotal_decimal`: description added - **5 endpoints** (Quoter API)
+- `200` response field `sections[].line_items[].totals.one_time.subtotal_decimal`: description added - **5 endpoints** (Quoter API)
+- `200` response field `sections[].line_items[].totals.quarterly.discounted_subtotal_decimal`: description added - **5 endpoints** (Quoter API)
+- `200` response field `sections[].line_items[].totals.quarterly.subtotal_decimal`: description added - **5 endpoints** (Quoter API)
+- `200` response field `sections[].line_items[].totals.semi_annual.discounted_subtotal_decimal`: description added - **5 endpoints** (Quoter API)
+- `200` response field `sections[].line_items[].totals.semi_annual.subtotal_decimal`: description added - **5 endpoints** (Quoter API)
+- `200` response field `sections[].line_items[].totals.upfront.discounted_subtotal_decimal`: description added - **5 endpoints** (Quoter API)
+- `200` response field `sections[].line_items[].totals.upfront.subtotal_decimal`: description added - **5 endpoints** (Quoter API)
+- `200` response field added: `custom_fields.quote_acceptance[].options`, `custom_fields.quote_acceptance[].required`, `custom_fields.quote_acceptance[].type`, `custom_fields.quote_creation[].options`, `custom_fields.quote_creation[].required`, `custom_fields.quote_creation[].type` - **5 endpoints** (Quoter API)
+- `200` response field description reworded: `sections[].line_items[].unit_margin_percentage` - **5 endpoints** (Quoter API)
+- param description reworded: `path:assessment_link_id`, `path:client_id` - **5 endpoints** (ControlMap API)
+- param description reworded: `path:client_id`, `path:control_id` - **5 endpoints** (ControlMap API)
+- param description reworded: `path:client_id`, `path:evidence_request_id` - **5 endpoints** (ControlMap API)
+
+## Endpoint-specific changes (132)
+### ControlMap API
+- [GET /controlmap/v1/clients/action-items-summary - List Client Action Item Summaries](https://developer.scalepad.com/reference/c_actionitem_1-1)
+  - title: “List Clients' Action Items Summary” → “List Client Action Item Summaries”
+  - param `query:filter[client.id]`: constraints `pattern="^(eq|in):.+$"` → `none`
+  - summary: “List Clients' Action Items Summary” → “List Client Action Item Summaries”
+  - description: “Retrieves a paginated summary of action…” → “Lists paginated action item summaries…” (+2 more edits)
+- [GET /controlmap/v1/clients/assessments/common/summary - List Client Assessment Overviews](https://developer.scalepad.com/reference/01_listclientsassessmentsummary-1)
+  - title: “Clients' Assessment Overview” → “List Client Assessment Overviews”
+  - summary: “Clients' Assessment Overview” → “List Client Assessment Overviews”
+  - description: “Returns paginated Assessment Overview for…” → “Lists paginated Assessment Overview data…” (+2 more edits)
+- [GET /controlmap/v1/clients/controls-summary - List Client Control Summaries](https://developer.scalepad.com/reference/opencontrolsclientssummary)
+  - title: “List Clients' Control Summaries” → “List Client Control Summaries”
+  - param `query:cursor`: description added
+  - param `query:filter[client.id]`: constraints `pattern="^(cont|eq|gt|gte|in|lt|lte):.+$"` → `none`
+  - param `query:page_size`: description added
+  - `200` response field `next_cursor`: now optional, description reworded
+  - summary: “List Clients' Control Summaries” → “List Client Control Summaries”
+- [GET /controlmap/v1/clients/evidences-summary - List Client Evidence Summaries](https://developer.scalepad.com/reference/02_evidenceapi-1)
+  - title: “List Clients' Evidence Summaries” → “List Client Evidence Summaries”
+  - param `query:filter[client.id]`: constraints `pattern="^(eq|in):.+$"` → `none`
+  - `200` response field added: `data`, `next_cursor`, `total_count` (+26 nested)
+  - `200` response field removed: `client`, `evidence_summary`, `evidences` (+49 nested)
+  - summary: “List Clients' Evidence Summaries” → “List Client Evidence Summaries”
+- [GET /controlmap/v1/clients/frameworks/objectives/summary - List Client Objective Summaries](https://developer.scalepad.com/reference/getrequirementsobjectivesummary)
+  - title: “Clients' Objective Overview” → “List Client Objective Summaries”
+  - summary: “Clients' Objective Overview” → “List Client Objective Summaries”
+- [GET /controlmap/v1/clients/governance-summary - List Client Governance Summaries](https://developer.scalepad.com/reference/getgovernancesummarybyclients)
+  - title: “Clients' Governance Overview” → “List Client Governance Summaries”
+  - `200` response field description reworded: `data[].documents_summary.metric_history[].open_risk_breakdown.total`
+  - summary: “Clients' Governance Overview” → “List Client Governance Summaries”
+  - description: “…paginated governance summaries for all partner clients. This endpoint…” → “…paginated governance summaries for partner clients. Supports client…” (+1 more edit)
+- [GET /controlmap/v1/clients/health - List Client Compliance Health Metrics](https://developer.scalepad.com/reference/01_listclientshealth-1)
+  - title: “List Clients' Compliance Health Metrics” → “List Client Compliance Health Metrics”
+  - param `query:fields`: constraints `pattern="^(compliance_score|risk_score|frameworks|work_progress|history)(,(compliance_score|risk_score|frameworks|work_progress|history))*$"` → `none`, description reworded
+  - param `query:filter[client.id]`: constraints `pattern="^(eq|in):.+$"` → `none`
+  - `200` response field `data[].risk_score.updated_at`: type `string(date-time)` → `string`, constraints `none` → `pattern="^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:(?:\\.[0-9]{1,9})?Z)?$"`, description reworded
+  - `200` response field description reworded: `data[].compliance_score.metric_history[].open_risk_breakdown.total`, `data[].frameworks[].metric_history[].open_risk_breakdown.total`, `data[].risk_score.metric_history[].open_risk_breakdown.total`, `data[].work_progress.action_items.metric_history[].open_risk_breakdown.total`, `data[].work_progress.assessments.metric_history[].open_risk_breakdown.total`, `data[].work_progress.controls.metric_history[].open_risk_breakdown.total` +2 more
+  - `400` response description reworded
+  - summary: “List Clients' Compliance Health Metrics” → “List Client Compliance Health Metrics”
+  - description: “Returns compliance health metrics for each client of an MSP. By default, returns a pagina…” → “Returns a paginated list of…” (+4 more edits)
+- [GET /controlmap/v1/clients/policies-summary - List Client Policy Summaries](https://developer.scalepad.com/reference/getpolicysummarybyclients)
+  - title: “Clients' Policy Overview” → “List Client Policy Summaries”
+  - `200` response field description reworded: `data[].documents_summary.metric_history[].open_risk_breakdown.total`
+  - summary: “Clients' Policy Overview” → “List Client Policy Summaries”
+  - description: “Returns paginated Policy summaries for all partner…” → “Returns paginated policy summaries for partner clients.…” (+2 more edits)
+- [GET /controlmap/v1/clients/procedures-summary - List Client Procedure Summaries](https://developer.scalepad.com/reference/getproceduresummarybyclients)
+  - title: “Clients' Procedure Overview” → “List Client Procedure Summaries”
+  - `200` response field description reworded: `data[].documents_summary.metric_history[].open_risk_breakdown.total`
+  - summary: “Clients' Procedure Overview” → “List Client Procedure Summaries”
+  - description: “Returns paginated Procedure summaries for all partner…” → “Returns paginated procedure summaries for partner clients.…” (+2 more edits)
+- [GET /controlmap/v1/clients/risks-summary - List Client Risk Summaries](https://developer.scalepad.com/reference/03_listclientsrisksummary-1)
+  - title: “List Clients' Risk Summaries” → “List Client Risk Summaries”
+  - `200` response field added: `[].client`, `[].error`, `[].risk_summary`, `[].tenantId`, `client`, `error` +2 more (+42 nested)
+  - `200` response field removed: `data`, `next_cursor`, `total_count` (+23 nested)
+  - summary: “List Clients' Risk Summaries” → “List Client Risk Summaries”
+  - description: “Returns paginated risk summaries for all…” → “Returns risk summaries for the…” (+3 more edits)
+- [POST /controlmap/v1/clients/{client_id}/action-items - Create Action Item](https://developer.scalepad.com/reference/createactionitem-1)
+  - title: “Create a new action item” → “Create Action Item”
+  - request field added: `mappings` (+6 nested)
+  - request field `currency`: now optional, description reworded
+  - request field `efforts_in_hours`: constraints `minimum=0, maximum=8` → `minimum=0`
+  - request field `priority`: now optional, description reworded
+  - request field description reworded: `responsible_person`, `status`
+  - `201` response field `actual_end_date`: now nullable
+  - `201` response field `actual_start_date`: now nullable
+  - `201` response field `change_in_milestone`: now nullable
+  - `201` response field `corrective_action`: now nullable
+  - `201` response field `cost`: now nullable
+  - `201` response field `efforts`: now nullable
+  - `201` response field `milestones`: now nullable
+  - `201` response field `planned_end_date`: now nullable
+  - `201` response field `planned_start_date`: now nullable
+  - `201` response field `responsible_department`: now nullable
+  - `201` response field `roadmap`: now nullable
+  - `201` response field `weakness_description`: now nullable
+  - summary: “Create a new action item” → “Create Action Item”
+  - description: “Creates a new action item for the…” → “Creates an action item for the…” (+5 more edits)
+- [DELETE /controlmap/v1/clients/{client_id}/action-items/{action_item_id} - Delete Action Item](https://developer.scalepad.com/reference/deleteclientactionitem)
+  - description: “…for the specified client. The action item and all…” → “…for the specified client. Deletes the task instances for the action item and its…” (+1 more edit)
+- [GET /controlmap/v1/clients/{client_id}/action-items/{action_item_id} - Get Action Item](https://developer.scalepad.com/reference/b_actionitem-1)
+  - `200` response field removed: `assessment_questions[].document_type`, `assets[].document_type`, `controls[].document_type`, `risks[].document_type`
+  - `200` response field `actual_completion_date`: now nullable
+  - `200` response field `actual_start_date`: now nullable
+  - `200` response field `assessment_questions`: now nullable
+  - `200` response field `asset_types`: now nullable
+  - `200` response field `assets`: now nullable
+  - `200` response field `changes_to_milestones`: now nullable
+  - `200` response field `controls`: now nullable
+  - `200` response field `corrective_action`: now nullable
+  - `200` response field `cost`: now nullable
+  - `200` response field `created_at`: type `string(date-time)` → `string`, constraints `none` → `pattern="^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}$"`, description reworded
+  - `200` response field `currency`: now nullable
+  - `200` response field `documents`: now nullable
+  - `200` response field `effort_in_hours`: now nullable
+  - `200` response field `milestones`: now nullable
+  - `200` response field `planned_completion_date`: now nullable
+  - `200` response field `planned_start_date`: now nullable
+  - `200` response field `priority`: now nullable, enum values added `None`
+  - `200` response field `requirements`: now nullable
+  - `200` response field `responsible_department`: now nullable
+  - `200` response field `responsible_person`: type `object` → `oneOf`, description removed
+  - `200` response field `risks`: now nullable
+  - `200` response field `roadmap`: now nullable
+  - `200` response field `updated_at`: type `string(date-time)` → `string`, constraints `none` → `pattern="^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}$"`, description reworded
+  - `200` response field `weakness_description`: now nullable
+  - description: “Retrieves a specific action item for a…” → “Returns the specified action item for the…” (+1 more edit)
+- [PATCH /controlmap/v1/clients/{client_id}/action-items/{action_item_id} - Update Action Item](https://developer.scalepad.com/reference/patchactionitemrequest-1)
+  - title: “Partially update an action item” → “Update Action Item”
+  - request field `currency`: default `"USD"` → `none`, description reworded
+  - request field `efforts_in_hours`: constraints `minimum=0, maximum=8` → `minimum=0`
+  - request field `priority`: default `"High"` → `none`, description reworded
+  - summary: “Partially update an action item” → “Update Action Item”
+  - description: “Updates specific fields of an action item request. Only…” → “Updates the supplied action item fields. All…” (+1 more edit)
+- [POST /controlmap/v1/clients/{client_id}/action-items/{action_item_id}/documents - Upload Action Item Document (Up to 10 MB)](https://developer.scalepad.com/reference/c_actionitem-1)
+  - title: “Upload Document to Action Item (upto 10 MB)” → “Upload Action Item Document (Up to 10 MB)”
+  - responses added: `201`, `403`
+  - responses removed: `200`
+  - `400` response field added: `detail`, `instance`, `status`, `title`, `type`
+  - summary: “Upload Document to Action Item (upto 10 MB)” → “Upload Action Item Document (Up to 10 MB)”
+  - description: “…associates it with the specified action item. The file…” → “…associates it with the action item. The file…”
+- [POST /controlmap/v1/clients/{client_id}/action-items/{action_item_id}/documents/signed-url - Prepare Action Item Document Uploads](https://developer.scalepad.com/reference/d_actionitem-1)
+  - title: “Generate Signed URLs to Upload Documents for an Action Item” → “Prepare Action Item Document Uploads”
+  - request field `[].file_name`: description added
+  - request field `[].file_size_bytes`: now required, constraints `none` → `minimum=1, maximum=2147483647`, description added
+  - summary: “Generate Signed URLs to Upload Documents for an Action Item” → “Prepare Action Item Document Uploads”
+  - description: “Generates pre-signed URL(s) to upload document(s) for the…” → “Creates document reservations and returns signed upload URLs for the…” (+2 more edits)
+- [POST /controlmap/v1/clients/{client_id}/action-items/{action_item_id}/mappings - Map Action Item](https://developer.scalepad.com/reference/actionitemmapentitiesforclient)
+  - title: “Map Action Item to Objectives, Assessment Questions, Risks, Controls, Assets, and Asset Types” → “Map Action Item”
+  - param description reworded: `path:action_item_id`, `path:client_id`
+  - request field added: `asset_ids`, `asset_type_ids`, `control_ids`, `objective_ids`, `objectives`, `question_ids` +1 more (+2 nested)
+  - request field description reworded: `asset_type_names`, `control_codes`, `objective_codes`, `question_codes`
+  - summary: “Map Action Item to Objectives, Assessment Questions, Risks,…” → “Map Action Item”
+  - description: “…an action item to objectives , assessment questions, risks, controls,…” → “…an action item to selected objectives, assessment questions, risks, controls,…” (+7 more edits)
+- [POST /controlmap/v1/clients/{client_id}/action-items/{action_item_id}/mappings/bulk-delete - Remove Action Item Mappings](https://developer.scalepad.com/reference/actionitemunmapentitiesforclient)
+  - title: “Unmap Action Item from Objectives, Assessment Questions, Risks, Controls, Assets, and Asset Types” → “Remove Action Item Mappings”
+  - param description reworded: `path:action_item_id`, `path:client_id`
+  - request field added: `asset_ids`, `asset_type_ids`, `control_ids`, `objective_ids`, `objectives`, `question_ids` +1 more (+2 nested)
+  - request field description reworded: `asset_type_names`, `control_codes`, `objective_codes`, `question_codes`
+  - summary: “Unmap Action Item from Objectives, Assessment Questions, Ri…” → “Remove Action Item Mappings”
+  - description: “Removes links between an action item…” → “Removes mappings between an action item…” (+8 more edits)
+- [GET /controlmap/v1/clients/{client_id}/assessments/common/questions/{question_code} - Get Assessment Question](https://developer.scalepad.com/reference/assessmentquestiongetbycodeforclient-1)
+  - `200` response field `action_items[].code`: description added
+  - `200` response field `action_items[].description`: description added
+  - `200` response field `action_items[].id`: description added
+  - `200` response field `action_items[].title`: description added
+  - description: “Returns full assessment question details for…” → “Returns assessment question details for…” (+1 more edit)
+- [DELETE /controlmap/v1/clients/{client_id}/assessments/common/questions/{question_code}/answer - Clear Assessment Question Answer](https://developer.scalepad.com/reference/assessmentquestiondeleteanswerforclient-1)
+  - param description reworded: `path:client_id`, `path:question_code`
+- [PUT /controlmap/v1/clients/{client_id}/assessments/common/questions/{question_code}/answer - Update Assessment Question Answer](https://developer.scalepad.com/reference/assessmentquestionputanswerforclient-1)
+  - title: “Save Assessment Question Answer” → “Update Assessment Question Answer”
+  - param description reworded: `path:client_id`, `path:question_code`
+  - summary: “Save Assessment Question Answer” → “Update Assessment Question Answer”
+  - description: “Submits or updates the selected answer for…” → “Updates the selected answer for…”
+- [DELETE /controlmap/v1/clients/{client_id}/assessments/common/questions/{question_code}/mappings - Remove Assessment Question Mappings](https://developer.scalepad.com/reference/assessmentquestionunmapentitiesforclientdeprecated)
+  - title: “Unmap Assessment Question from Items (Deprecated)” → “Remove Assessment Question Mappings”
+  - request field added: `action_item_ids`, `evidence_ids`, `objective_ids`, `objectives`, `policy_ids`, `procedure_ids` (+2 nested)
+  - request field description reworded: `action_item_codes`
+  - `402` response field `errors`: description added
+  - `402` response field `errors[].code`: description added
+  - `402` response field `errors[].detail`: description added
+  - `402` response field `errors[].title`: description added
+  - summary: “Unmap Assessment Question from Items (Deprecated)” → “Remove Assessment Question Mappings”
+  - description: “**Deprecated.** Use `POST .../mappings/bulk-delete` instead…” → “Removes assessment question mappings. This DELETE operation is deprecated. **Selectors an…” (+8 more edits)
+- [POST /controlmap/v1/clients/{client_id}/assessments/common/questions/{question_code}/mappings - Map Assessment Question](https://developer.scalepad.com/reference/assessmentquestionmapentitiesforclient-1)
+  - title: “Map Assessment Question to Evidences, Action Items, Policies, or Procedures” → “Map Assessment Question”
+  - request field added: `action_item_ids`, `evidence_ids`, `objective_ids`, `objectives`, `policy_ids`, `procedure_ids` (+2 nested)
+  - request field description reworded: `action_item_codes`
+  - summary: “Map Assessment Question to Evidences, Action Items, Policie…” → “Map Assessment Question”
+  - description: “…an assessment question to evidences, action items, policies, or…” → “…an assessment question to selected objectives, evidence, action items, policies, or…” (+5 more edits)
+- [POST /controlmap/v1/clients/{client_id}/assessments/common/questions/{question_code}/mappings/bulk-delete - Remove Assessment Question Mappings](https://developer.scalepad.com/reference/assessmentquestionunmapentitiesforclient-1)
+  - title: “Unmap Assessment Question from Evidences, Action Items, Policies, or Procedures” → “Remove Assessment Question Mappings”
+  - request field added: `action_item_ids`, `evidence_ids`, `objective_ids`, `objectives`, `policy_ids`, `procedure_ids` (+2 nested)
+  - request field description reworded: `action_item_codes`
+  - summary: “Unmap Assessment Question from Evidences, Action Items, Pol…” → “Remove Assessment Question Mappings”
+  - description: “Removes links between an assessment question…” → “Removes mappings between an assessment question…” (+3 more edits)
+- [PATCH /controlmap/v1/clients/{client_id}/assessments/common/questions/{question_code}/responses - Update Assessment Question Response](https://developer.scalepad.com/reference/assessmentquestionresponseupdate-1)
+  - description: “Partially updates a question response. You…” → “Updates an assessment question response identified by required id. Supply a nonblank resp…” (+4 more edits)
+- [POST /controlmap/v1/clients/{client_id}/assessments/common/questions/{question_code}/responses - Create Assessment Question Response](https://developer.scalepad.com/reference/assessmentquestionnotecreate-1)
+  - description: “Creates a response for a client's assessment question” → “Creates a response for the client assessment question.” (+1 more edit)
+- [DELETE /controlmap/v1/clients/{client_id}/assessments/common/questions/{question_code}/responses/{response_id} - Delete Assessment Question Response](https://developer.scalepad.com/reference/assessmentquestionresponsedelete-1)
+  - description: “Deletes a assessment question response. The…” → “Deletes an assessment question response. The…”
+- [GET /controlmap/v1/clients/{client_id}/assessments/common/summary - Get Client Assessment Summary](https://developer.scalepad.com/reference/assessmentprogress-1)
+  - title: “Client's Assessment Summary” → “Get Client Assessment Summary”
+  - summary: “Client's Assessment Summary” → “Get Client Assessment Summary”
+  - description: “Returns comprehensive assessment summary for a…” → “Returns the assessment summary for the…” (+4 more edits)
+- [GET /controlmap/v1/clients/{client_id}/control-families - List Control Families](https://developer.scalepad.com/reference/opencontrolfamilieslist)
+  - param `query:cursor`: description added
+  - param `query:filter[code]`: constraints `pattern="^(cont|eq|in):.+$"` → `none`
+  - param `query:filter[id]`: constraints `pattern="^(eq|gt|gte|in|lt|lte):.+$"` → `none`
+  - param `query:filter[name]`: constraints `pattern="^(cont|eq|in):.+$"` → `none`
+  - param `query:page_size`: description added
+- [GET /controlmap/v1/clients/{client_id}/control-sets - List Control Sets](https://developer.scalepad.com/reference/opencontrolsetslist)
+  - param `query:cursor`: description added
+  - param `query:filter[code]`: constraints `pattern="^(cont|eq|in):.+$"` → `none`
+  - param `query:filter[id]`: constraints `pattern="^(eq|gt|gte|in|lt|lte):.+$"` → `none`
+  - param `query:filter[name]`: constraints `pattern="^(cont|eq|in):.+$"` → `none`
+  - param `query:page_size`: description added
+- [POST /controlmap/v1/clients/{client_id}/controls - Create Client Control](https://developer.scalepad.com/reference/opencontrolscreate)
+  - title: “Create Control” → “Create Client Control”
+  - request field `control_family_name`: now required
+  - request field `control_set_name`: now required
+  - request field `description`: now required
+  - request field `name`: now required
+  - request field `type`: now required
+  - request field description reworded: `mappings`, `mappings.objective_ids`, `mappings.objectives[].codes`, `mappings.objectives[].program_name`
+  - summary: “Create Control” → “Create Client Control”
+  - description: “Creates a control for for the specified client with…” → “Creates a control for the specified client. The…” (+5 more edits)
+- [GET /controlmap/v1/clients/{client_id}/controls-summary - Get Client Control Summary](https://developer.scalepad.com/reference/opencontrolsclientsummary)
+  - title: “Client's Control Summary” → “Get Client Control Summary”
+  - `200` response field `next_cursor`: now optional, description reworded
+  - summary: “Client's Control Summary” → “Get Client Control Summary”
+- [DELETE /controlmap/v1/clients/{client_id}/controls/{control_id} - Delete Client Control](https://developer.scalepad.com/reference/opencontrolsdelete)
+  - title: “Delete Control” → “Delete Client Control”
+  - summary: “Delete Control” → “Delete Client Control”
+  - description: “Deletes an existing Control identified by its control ID for the specified client.” → “Deletes the specified control from…” (+1 more edit)
+- [GET /controlmap/v1/clients/{client_id}/controls/{control_id} - Get Client Control](https://developer.scalepad.com/reference/opencontrolsdetail)
+  - title: “Get Control by ID” → “Get Client Control”
+  - summary: “Get Control by ID” → “Get Client Control”
+- [PATCH /controlmap/v1/clients/{client_id}/controls/{control_id} - Update Client Control](https://developer.scalepad.com/reference/patchclientcontrol)
+  - title: “Partially Update Client's Control” → “Update Client Control”
+  - summary: “Partially Update Client's Control” → “Update Client Control”
+  - description: “Updates specific fields of a control.…” → “Updates the control fields supplied in the…” (+6 more edits)
+- [POST /controlmap/v1/clients/{client_id}/controls/{control_id}/mappings - Map Control Relationships](https://developer.scalepad.com/reference/opencontrolsmapmappings)
+  - title: “Map Policy, Procedure, Governance, Risk, Evidence, and Action Items to Control” → “Map Control Relationships”
+  - request field description reworded: `objective_ids`, `objectives[].codes`, `objectives[].program_name`
+  - summary: “Map Policy, Procedure, Governance, Risk, Evidence, and Acti…” → “Map Control Relationships”
+  - description: “Map policies, procedures, governance documents,…” → “Maps policies, procedures, governance documents,…” (+11 more edits)
+- [POST /controlmap/v1/clients/{client_id}/controls/{control_id}/mappings/bulk-delete - Remove Control Mappings](https://developer.scalepad.com/reference/opencontrolsbulkdeletemappings)
+  - title: “Unmap Policy, Procedure, Governance, Risk, Evidence, and Action Items from Control” → “Remove Control Mappings”
+  - request field description reworded: `objective_ids`, `objectives[].codes`, `objectives[].program_name`
+  - summary: “Unmap Policy, Procedure, Governance, Risk, Evidence, and Ac…” → “Remove Control Mappings”
+  - description: “…procedures, governance documents, risks, evidences, and/or action items identified…” → “…procedures, governance documents, risks, evidence, and/or action items identified…” (+7 more edits)
+- [DELETE /controlmap/v1/clients/{client_id}/documents/{document_id} - Delete Document](https://developer.scalepad.com/reference/17_evidenceapi-1)
+  - param description reworded: `path:client_id`, `path:document_id`
+- [GET /controlmap/v1/clients/{client_id}/documents/{document_id} - Get Document Download URL](https://developer.scalepad.com/reference/getdocumentsignedurl)
+  - title: “Get Document Signed URL” → “Get Document Download URL”
+  - summary: “Get Document Signed URL” → “Get Document Download URL”
+  - description: “Retrieves a time-limited signed URL…” → “Returns a time-limited signed URL…” (+1 more edit)
+- [POST /controlmap/v1/clients/{client_id}/evidence-mappings/refresh - Refresh Client Evidence Mappings](https://developer.scalepad.com/reference/13_evidenceapi-1)
+  - title: “Refresh Client's Evidence Mappings” → “Refresh Client Evidence Mappings”
+  - summary: “Refresh Client's Evidence Mappings” → “Refresh Client Evidence Mappings”
+  - description: “Triggers a refresh of all…” → “Schedules a background refresh of…” (+7 more edits)
+- [POST /controlmap/v1/clients/{client_id}/evidence-requests/links - Create Evidence Request Link](https://developer.scalepad.com/reference/11_evidenceapi_1-1)
+  - title: “Create Link for Evidence Request” → “Create Evidence Request Link”
+  - request field `hyperlink`: now required
+  - request field `name`: now required
+  - summary: “Create Link for Evidence Request” → “Create Evidence Request Link”
+  - description: “Creates a new hyperlink and associates it with an evidence request. Used to…” → “Creates a link for the evidence request. Used to…”
+- [DELETE /controlmap/v1/clients/{client_id}/evidence-requests/{evidence_request_id} - Delete Evidence Request](https://developer.scalepad.com/reference/14_evidenceapi-1)
+  - responses added: `403`, `409`
+  - description: “Deletes a specific evidence request associated with…” → “Deletes the specified evidence request. This operation…” (+3 more edits)
+- [PATCH /controlmap/v1/clients/{client_id}/evidence-requests/{evidence_request_id} - Update Evidence Request](https://developer.scalepad.com/reference/12_evidenceapi-1)
+  - title: “Partially Update Evidence Request” → “Update Evidence Request”
+  - summary: “Partially Update Evidence Request” → “Update Evidence Request”
+- [POST /controlmap/v1/clients/{client_id}/evidence-requests/{evidence_request_id}/archive - Archive Evidence Request](https://developer.scalepad.com/reference/15_evidenceapi-1)
+  - responses removed: `404`
+  - description: “…evidence request and records audit metadata. This endpoint is typically used when: - A r…” → “…evidence request and records who archived it and when. HTTP 200 contains status=true whe…” (+6 more edits)
+- [POST /controlmap/v1/clients/{client_id}/evidence-requests/{evidence_request_id}/documents - Upload Evidence Request Document](https://developer.scalepad.com/reference/10_evidenceapi-1)
+  - title: “Upload a document (up to 10 MB) to an evidence request.” → “Upload Evidence Request Document”
+  - summary: “Upload a document (up to 10 MB) to an evidence request.” → “Upload Evidence Request Document”
+- [POST /controlmap/v1/clients/{client_id}/evidence-requests/{evidence_request_id}/documents/signed-url - Prepare Evidence Request Document Uploads](https://developer.scalepad.com/reference/09_evidenceapi_1-1)
+  - title: “Generate Signed URLs to Upload Documents for an Evidence Request” → “Prepare Evidence Request Document Uploads”
+  - request field `[].file_name`: description added
+  - request field `[].file_size_bytes`: now required, constraints `none` → `minimum=1, maximum=2147483647`, description added
+  - responses added: `403`, `409`
+  - summary: “Generate Signed URLs to Upload Documents for an Evidence Re…” → “Prepare Evidence Request Document Uploads”
+  - description: “Generates pre-signed URL to upload document(s)…” → “Creates a document reservation and signed upload URL for each supplied…” (+4 more edits)
+- [POST /controlmap/v1/clients/{client_id}/evidences - Create Client Evidence](https://developer.scalepad.com/reference/03_evidenceapi-1)
+  - title: “Create Client's Evidence” → “Create Client Evidence”
+  - request field added: `mappings.assessment_question_ids`, `mappings.control_ids`
+  - request field `mappings.objective_ids`: constraints `maxItems=200` → `minItems=0, maxItems=200`, description reworded
+  - request field `title`: now required
+  - request field description reworded: `mappings`, `mappings.assessment_question_codes`, `mappings.control_codes`, `mappings.objectives[].codes`, `mappings.objectives[].program_name`
+  - summary: “Create Client's Evidence” → “Create Client Evidence”
+  - description: “Creates a new evidence with all necessary…” → “Creates evidence for the client…” (+1 more edit)
+- [DELETE /controlmap/v1/clients/{client_id}/evidences/{evidence_id} - Delete Client Evidence](https://developer.scalepad.com/reference/06_evidenceapi-1)
+  - title: “Delete Client's Evidence” → “Delete Client Evidence”
+  - summary: “Delete Client's Evidence” → “Delete Client Evidence”
+  - description: “Deletes an evidence that is no…” → “Deletes the specified evidence record.” (+1 more edit)
+- [GET /controlmap/v1/clients/{client_id}/evidences/{evidence_id} - Get Evidence by ID](https://developer.scalepad.com/reference/getevidencebyid)
+  - `200` response field added: `assessments[].code`, `assessments[].id`, `assessments[].question`
+  - `200` response field removed: `assessments[].answering_percentage`, `assessments[].no`, `assessments[].not_answered`, `assessments[].not_applicable`, `assessments[].partially`, `assessments[].total` +1 more
+  - `200` response field `created_date`: type `string(date-time)` → `string`, constraints `none` → `pattern="^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}$"`, description reworded
+  - `200` response field `updated_date`: type `string(date-time)` → `string`, constraints `none` → `pattern="^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}$"`, description reworded
+  - description: “Retrieves detailed information about a specific evidence using its unique…” → “Returns evidence details for the…” (+1 more edit)
+- [PATCH /controlmap/v1/clients/{client_id}/evidences/{evidence_id} - Update Client Evidence](https://developer.scalepad.com/reference/04_evidenceapi-1)
+  - title: “Update Client's Evidence” → “Update Client Evidence”
+  - summary: “Update Client's Evidence” → “Update Client Evidence”
+  - description: “Partially updates an existing evidence for the specified client. This…” → “Updates the supplied fields of…” (+1 more edit)
+- [POST /controlmap/v1/clients/{client_id}/evidences/{evidence_id}/documents - Create Evidence Request with Document](https://developer.scalepad.com/reference/11_evidenceapi-1)
+  - title: “Create Evidence Request and Upload a document (up to 10 MB)” → “Create Evidence Request with Document”
+  - summary: “Create Evidence Request and Upload a document (up to 10 MB)” → “Create Evidence Request with Document”
+- [POST /controlmap/v1/clients/{client_id}/evidences/{evidence_id}/documents/signed-url - Create Evidence Request and Prepare Uploads](https://developer.scalepad.com/reference/09_evidenceapi-1)
+  - title: “Create Evidence Request and Generate Signed URLs for Documents” → “Create Evidence Request and Prepare Uploads”
+  - request field `[].file_name`: description added
+  - request field `[].file_size_bytes`: now required, constraints `none` → `minimum=1, maximum=2147483647`, description added
+  - summary: “Create Evidence Request and Generate Signed URLs for Docume…” → “Create Evidence Request and Prepare Uploads”
+  - description: “Creates an new evidence request and generates…” → “Creates an evidence request and document…” (+4 more edits)
+- [POST /controlmap/v1/clients/{client_id}/evidences/{evidence_id}/mappings - Map Evidence](https://developer.scalepad.com/reference/evidencemapentitiesforclient)
+  - title: “Map Evidence to Objectives or Controls” → “Map Evidence”
+  - param description reworded: `path:client_id`, `path:evidence_id`
+  - request field added: `assessment_question_ids`, `control_ids`
+  - request field `objective_ids`: constraints `maxItems=200` → `minItems=0, maxItems=200`, description reworded
+  - request field description reworded: `assessment_question_codes`, `control_codes`, `objectives[].codes`, `objectives[].program_name`
+  - summary: “Map Evidence to Objectives or Controls” → “Map Evidence”
+  - description: “Maps an evidence to objectives…” → “Maps evidence to selected objectives, controls, or assessment questions for the client. *…” (+7 more edits)
+- [POST /controlmap/v1/clients/{client_id}/evidences/{evidence_id}/mappings/bulk-delete - Remove Evidence Mappings](https://developer.scalepad.com/reference/evidenceunmapentitiesforclient)
+  - title: “Unmap Evidence from Objectives or Controls” → “Remove Evidence Mappings”
+  - param description reworded: `path:client_id`, `path:evidence_id`
+  - request field added: `assessment_question_ids`, `control_ids`
+  - request field removed: `objective_codes`
+  - request field `objective_ids`: constraints `maxItems=200` → `minItems=0, maxItems=200`, description reworded
+  - request field description reworded: `assessment_question_codes`, `control_codes`, `objectives`, `objectives[].codes`, `objectives[].program_name`
+  - summary: “Unmap Evidence from Objectives or Controls” → “Remove Evidence Mappings”
+  - description: “Removes links between an evidence and…” → “Removes mappings between evidence and selected…” (+8 more edits)
+- [GET /controlmap/v1/clients/{client_id}/evidences/{evidence_id}/requests - List Evidence Requests](https://developer.scalepad.com/reference/07_evidenceapi-1)
+  - `200` response field added: `client`, `data`, `evidence_id` (+25 nested)
+  - `200` response field removed: `assessments`, `code`, `controls`, `created_by`, `created_date`, `description` +11 more (+44 nested)
+  - description: “Retrieves all evidence requests and it's…” → “Lists evidence requests and their…” (+1 more edit)
+- [POST /controlmap/v1/clients/{client_id}/evidences/{evidence_id}/requests - Create Evidence Request](https://developer.scalepad.com/reference/08_evidenceapi-1)
+  - title: “Create Request in Evidence” → “Create Evidence Request”
+  - `201` response field removed: `assessments`, `code`, `controls`, `created_by`, `created_date`, `description` +10 more (+44 nested)
+  - `201` response field `id`: now required, constraints `none` → `minimum=1`, description reworded
+  - `201` response description reworded
+  - summary: “Create Request in Evidence” → “Create Evidence Request”
+  - description: “Creates a new request inside an existing…” → “Creates an evidence request under an existing…” (+2 more edits)
+- [DELETE /controlmap/v1/clients/{client_id}/evidences/{evidence_id}/schedule - Delete Evidence Schedule (Deprecated)](https://developer.scalepad.com/reference/05a_evidenceapideprecated)
+  - description: “**Deprecated.** Use `POST .../schedule/delete` instead…” → “Deletes the evidence refresh schedule. This operation is deprecated. Use `POST .../schedu…” (+1 more edit)
+- [GET /controlmap/v1/clients/{client_id}/frameworks/objectives/summary - Get Client Objective Summary](https://developer.scalepad.com/reference/getclientrequirementsobjectivesummary)
+  - title: “Client's Objective Summary” → “Get Client Objective Summary”
+  - summary: “Client's Objective Summary” → “Get Client Objective Summary”
+- [GET /controlmap/v1/clients/{client_id}/frameworks/{framework_id}/objective-responses - List Objective Responses](https://developer.scalepad.com/reference/listclientobjectiveresponses)
+  - param description reworded: `path:client_id`, `path:framework_id`
+  - `200` response field `data`: description added
+  - description: “…by the client's frameworks.” → “…by the client's frameworks. Requires the Compliance Manager or Super Admin role in the s…”
+- [PATCH /controlmap/v1/clients/{client_id}/frameworks/{framework_id}/objectives/bulk-update - Bulk Update Client Objective Notes](https://developer.scalepad.com/reference/bulkupdateclientobjectivenotes)
+  - param description reworded: `path:client_id`, `path:framework_id`
+  - `200` response field description reworded: `data`
+- [GET /controlmap/v1/clients/{client_id}/frameworks/{framework_id}/objectives/{objective_id} - Get Client Objective](https://developer.scalepad.com/reference/02_getclientobjectivebyid)
+  - title: “Get Client's Objective” → “Get Client Objective”
+  - param `path:framework_id`: constraints `none` → `minimum=1`
+  - param `path:objective_id`: constraints `none` → `minimum=1`
+  - `200` response field removed: `sub_objectives[].action_items[].description`, `sub_objectives[].action_items[].due_at`
+  - `200` response field `sub_objectives[].action_items[].code`: description added
+  - `200` response field `sub_objectives[].action_items[].id`: description added
+  - `200` response field `sub_objectives[].action_items[].title`: description added
+  - `200` response field description reworded: `action_items[].document_type`, `controls[].document_type`, `documents[].document_type`, `evidences[].document_type`, `risks[].document_type`
+  - summary: “Get Client's Objective” → “Get Client Objective”
+  - description: “…includes framework_object with the containing framework id and framework_name.” → “…includes framework_object with the framework id and framework_name.”
+- [POST /controlmap/v1/clients/{client_id}/frameworks/{framework_id}/objectives/{objective_id}/mappings - Add Client Objective Crosswalks](https://developer.scalepad.com/reference/03_createclientobjectivecrosswalk)
+  - title: “Create Client's Objective Crosswalk” → “Add Client Objective Crosswalks”
+  - request field description reworded: `crosswalk[].codes`, `crosswalk[].program_name`
+  - summary: “Create Client's Objective Crosswalk” → “Add Client Objective Crosswalks”
+  - description: “Associates the specified objective with…” → “Links the objective identified by…” (+4 more edits)
+- [POST /controlmap/v1/clients/{client_id}/frameworks/{framework_id}/objectives/{objective_id}/mappings/bulk-delete - Remove Client Objective Crosswalks](https://developer.scalepad.com/reference/04_deleteclientobjectivecrosswalk)
+  - title: “Delete Client's Objective Crosswalk” → “Remove Client Objective Crosswalks”
+  - request field description reworded: `crosswalk[].codes`, `crosswalk[].program_name`
+  - summary: “Delete Client's Objective Crosswalk” → “Remove Client Objective Crosswalks”
+  - description: “Removes the crosswalk objective mapping from…” → “Removes selected crosswalk links from the…” (+2 more edits)
+- [GET /controlmap/v1/clients/{client_id}/frameworks/{framework_id}/objectives/{objective_id}/notes - Get Client Objective Notes](https://developer.scalepad.com/reference/getclientobjectivenotes)
+  - param description reworded: `path:client_id`, `path:framework_id`
+  - `200` response field description reworded: `notes`, `notes.remarks`
 - [DELETE /controlmap/v1/clients/{client_id}/frameworks/{framework_id}/objectives/{objective_id}/raci/{person_id} - Clear Objective Responsibility](https://developer.scalepad.com/reference/clearclientobjectiveresponsibility)
-  - route changed: `None None` → `DELETE /controlmap/v1/clients/{client_id}/frameworks/{framework_id}/objectives/{objective_id}/raci/{person_id}`
-  - params added: `path:client_id*`, `path:framework_id*`, `path:objective_id*`, `path:person_id*`
-  - responses added: `204`, `400`, `401`, `403`, `404`, `409` +1 more
+  - description: “…available for later edits.” → “…available for later edits. Requires the Compliance Manager or Super Admin role in the se…”
+- [PATCH /controlmap/v1/clients/{client_id}/frameworks/{framework_id}/objectives/{objective_id}/raci/{person_id} - Update Objective Responsibility](https://developer.scalepad.com/reference/updateclientobjectiveresponsibility)
+  - `415` response field `errors`: description added
+  - `415` response field `errors[].code`: description added
+  - `415` response field `errors[].detail`: description added
+  - `415` response field `errors[].title`: description added
+  - description: “…string clears the cell.” → “…string clears the cell. Requires the Compliance Manager or Super Admin role in the selec…”
+- [PATCH /controlmap/v1/clients/{client_id}/frameworks/{framework_id}/objectives/{objective_id}/sub-objectives/{sub_objective_id} - Update Client Sub-Objective](https://developer.scalepad.com/reference/updateclientsubobjective)
+  - title: “Update Client Sub-objective” → “Update Client Sub-Objective”
+  - param description reworded: `path:client_id`, `path:framework_id`
+  - request field description reworded: `objective_value_id`
+  - `415` response field `errors`: description added
+  - `415` response field `errors[].code`: description added
+  - `415` response field `errors[].detail`: description added
+  - `415` response field `errors[].title`: description added
+  - summary: “Update Client Sub-objective” → “Update Client Sub-Objective”
+  - description: “…POAM settings are preserved.” → “…POAM settings are preserved. Requires the Compliance Manager or Super Admin role in the…”
+- [DELETE /controlmap/v1/clients/{client_id}/frameworks/{framework_id}/objectives/{objective_id}/sub-objectives/{sub_objective_id}/raci/{person_id} - Clear Sub-Objective Responsibility](https://developer.scalepad.com/reference/clearclientsubobjectiveresponsibility)
+  - title: “Clear Sub-objective Responsibility” → “Clear Sub-Objective Responsibility”
+  - summary: “Clear Sub-objective Responsibility” → “Clear Sub-Objective Responsibility”
+  - description: “…under each mapped objective.” → “…under each mapped objective. Requires the Compliance Manager or Super Admin role in the…”
+- [PATCH /controlmap/v1/clients/{client_id}/frameworks/{framework_id}/objectives/{objective_id}/sub-objectives/{sub_objective_id}/raci/{person_id} - Update Sub-Objective Responsibility](https://developer.scalepad.com/reference/updateclientsubobjectiveresponsibility)
+  - title: “Update Sub-objective Responsibility” → “Update Sub-Objective Responsibility”
+  - `415` response field `errors`: description added
+  - `415` response field `errors[].code`: description added
+  - `415` response field `errors[].detail`: description added
+  - `415` response field `errors[].title`: description added
+  - summary: “Update Sub-objective Responsibility” → “Update Sub-Objective Responsibility”
+  - description: “…under each mapped objective.” → “…under each mapped objective. Requires the Compliance Manager or Super Admin role in the…”
+- [DELETE /controlmap/v1/clients/{client_id}/frameworks/{framework_id}/raci/{person_id}/responsibilities - Clear Framework Responsibilities](https://developer.scalepad.com/reference/clearclientframeworkresponsibilities)
+  - description: “…available for later edits.” → “…available for later edits. Requires the Compliance Manager or Super Admin role in the se…”
+- [PATCH /controlmap/v1/clients/{client_id}/frameworks/{framework_id}/raci/{person_id}/responsibilities - Update Framework Responsibilities](https://developer.scalepad.com/reference/updateclientframeworkresponsibilities)
+  - `415` response field `errors`: description added
+  - `415` response field `errors[].code`: description added
+  - `415` response field `errors[].detail`: description added
+  - `415` response field `errors[].title`: description added
+  - description: “…under every mapped objective.” → “…under every mapped objective. Requires the Compliance Manager or Super Admin role in the…”
+- [POST /controlmap/v1/clients/{client_id}/governance - Create Client Governance Document](https://developer.scalepad.com/reference/createclientgovernancedocument)
+  - title: “Create Client's Governance” → “Create Client Governance Document”
+  - request field added: `mappings.control_ids`, `mappings.objective_codes`, `mappings.policy_ids`
+  - request field `mappings.objective_ids`: constraints `maxItems=200` → `minItems=0, maxItems=200`, description reworded
+  - request field description reworded: `mappings`, `mappings.control_codes`, `mappings.objectives[].codes`, `mappings.objectives[].program_name`
+  - summary: “Create Client's Governance” → “Create Client Governance Document”
+  - description: “Creates a new governance for the specified…” → “Creates a governance document for the…” (+3 more edits)
+- [DELETE /controlmap/v1/clients/{client_id}/governance/{governance_id} - Delete Client Governance Document](https://developer.scalepad.com/reference/deleteclientgovernancedocument)
+  - title: “Delete Client's Governance” → “Delete Client Governance Document”
+  - summary: “Delete Client's Governance” → “Delete Client Governance Document”
+  - description: “Deletes an existing governance identified by its governance ID for the specified client.…” → “Deletes the specified governance document…” (+3 more edits)
+- [GET /controlmap/v1/clients/{client_id}/governance/{governance_id} - Get Client Governance Document](https://developer.scalepad.com/reference/getclientgovernancedocumentbyid)
+  - title: “Get Client's Governance” → “Get Client Governance Document”
+  - summary: “Get Client's Governance” → “Get Client Governance Document”
+  - description: “Returns detailed information for a specific governance identified by its…” → “Returns the governance document identified by…” (+3 more edits)
+- [PATCH /controlmap/v1/clients/{client_id}/governance/{governance_id} - Update Client Governance](https://developer.scalepad.com/reference/patchclientgovernancedocument)
+  - param `path:governance_id`: description added
+  - request field description reworded: `contributors`
+  - `403` response description reworded
+- [POST /controlmap/v1/clients/{client_id}/governance/{governance_id}/mappings - Map Governance Relationships](https://developer.scalepad.com/reference/mapentitiestoclientgovernancedocument)
+  - title: “Map Governance to Objectives, Policies, and Controls” → “Map Governance Relationships”
+  - param description reworded: `path:client_id`, `path:governance_id`
+  - request field added: `control_ids`, `objective_codes`, `policy_ids`
+  - request field description reworded: `objectives[].codes`, `objectives[].program_name`
+  - summary: “Map Governance to Objectives, Policies, and Controls” → “Map Governance Relationships”
+  - description: “Maps a governance to framework requirements (objectives),…” → “Maps a governance document to framework objectives, policies,…” (+14 more edits)
+- [POST /controlmap/v1/clients/{client_id}/governance/{governance_id}/mappings/bulk-delete - Remove Governance Mappings](https://developer.scalepad.com/reference/bulkdeleteentitiesfromclientgovernance)
+  - title: “Unmap Governance from Objectives, Policies, and Controls” → “Remove Governance Mappings”
+  - param description reworded: `path:client_id`, `path:governance_id`
+  - request field added: `control_ids`, `objective_codes`, `policy_ids`
+  - request field description reworded: `objectives[].codes`, `objectives[].program_name`
+  - summary: “Unmap Governance from Objectives, Policies, and Controls” → “Remove Governance Mappings”
+  - description: “Removes links between a client's governance and given…” → “Removes links between the client's governance document and…” (+11 more edits)
+- [GET /controlmap/v1/clients/{client_id}/health - Get Client Health](https://developer.scalepad.com/reference/02_clienthealth-1)
+  - title: “Get Client's Compliance Health Metrics” → “Get Client Health”
+  - param `query:include_history`: default `none` → `"compliance_score"`, constraints `pattern="^(compliance_score|risk_score|frameworks|evidence|controls|action_items|assessments|documents|work_progress)(,(compliance_score|risk_score|frameworks|evidence|controls|action_items|assessments|documents|work_progress))*$"` → `none`, description reworded
+  - `200` response field `risk_score.updated_at`: type `string(date-time)` → `string`, constraints `none` → `pattern="^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:(?:\\.[0-9]{1,9})?Z)?$"`, description reworded
+  - `200` response field description reworded: `compliance_score.metric_history[].open_risk_breakdown.total`, `frameworks[].metric_history[].open_risk_breakdown.total`, `risk_score.metric_history[].open_risk_breakdown.total`, `work_progress.action_items.metric_history[].open_risk_breakdown.total`, `work_progress.assessments.metric_history[].open_risk_breakdown.total`, `work_progress.controls.metric_history[].open_risk_breakdown.total` +2 more
+  - `400` response description reworded
+  - summary: “Get Client's Compliance Health Metrics” → “Get Client Health”
+  - description: “Returns detailed compliance health metrics for…” → “Returns compliance and risk scores,…” (+7 more edits)
+- [GET /controlmap/v1/clients/{client_id}/objectives/{objective_id} - Get Client Objective](https://developer.scalepad.com/reference/04_getclientobjectivebyid)
+  - param description reworded: `path:client_id`, `path:objective_id`
+  - `200` response field removed: `sub_objectives[].action_items[].description`, `sub_objectives[].action_items[].due_at`
+  - `200` response field `sub_objectives[].action_items[].code`: description added
+  - `200` response field `sub_objectives[].action_items[].id`: description added
+  - `200` response field `sub_objectives[].action_items[].title`: description added
+  - `200` response field description reworded: `action_items[].document_type`, `controls[].document_type`, `documents[].document_type`, `evidences[].document_type`, `risks[].document_type`
+  - description: “Resolves the objective by its numeric ID within the specified client. The…” → “Returns detailed information for the specified objective. The…” (+5 more edits)
 - [PATCH /controlmap/v1/clients/{client_id}/objectives/{objective_id} - Partially Update Client Objective](https://developer.scalepad.com/reference/06_updateclientobjectivebyid)
-  - route changed: `None None` → `PATCH /controlmap/v1/clients/{client_id}/objectives/{objective_id}`
-  - params added: `path:client_id*`, `path:objective_id*`
-  - request fields added: `current_maturity`, `description`, `implementation_details`, `in_scope`, `remarks`, `status` +2 more
-  - responses added: `200`, `400`, `401`, `404`, `500`
+  - param description reworded: `path:client_id`, `path:objective_id`
+  - request field description reworded: `implementation_details`, `remarks`
+  - `200` response field removed: `sub_objectives[].action_items[].description`, `sub_objectives[].action_items[].due_at`
+  - `200` response field `sub_objectives[].action_items[].code`: description added
+  - `200` response field `sub_objectives[].action_items[].id`: description added
+  - `200` response field `sub_objectives[].action_items[].title`: description added
+  - `200` response field description reworded: `action_items[].document_type`, `controls[].document_type`, `documents[].document_type`, `evidences[].document_type`, `risks[].document_type`
+  - `400` response description reworded
+  - description: “Resolves the objective by its…” → “Updates the specified objective directly…” (+5 more edits)
+- [POST /controlmap/v1/clients/{client_id}/policies - Create Client Policy](https://developer.scalepad.com/reference/createclientpolicy)
+  - title: “Create Client's Policy” → “Create Client Policy”
+  - request field added: `mappings` (+7 nested)
+  - request field `title`: now required, description added
+  - summary: “Create Client's Policy” → “Create Client Policy”
+- [DELETE /controlmap/v1/clients/{client_id}/policies/{policy_id} - Delete Client Policy](https://developer.scalepad.com/reference/deleteclientpolicy)
+  - title: “Delete Client's Policy” → “Delete Client Policy”
+  - param description reworded: `path:client_id`, `path:policy_id`
+  - summary: “Delete Client's Policy” → “Delete Client Policy”
+  - description: “Deletes an existing policy identified by its policy ID for the specified client. The…” → “Deletes the specified policy from…” (+2 more edits)
+- [GET /controlmap/v1/clients/{client_id}/policies/{policy_id} - Get Client Policy](https://developer.scalepad.com/reference/getclientpolicybyid)
+  - title: “Get Client's Policy” → “Get Client Policy”
+  - param description reworded: `path:client_id`, `path:policy_id`
+  - summary: “Get Client's Policy” → “Get Client Policy”
+- [PATCH /controlmap/v1/clients/{client_id}/policies/{policy_id} - Update Client Policy](https://developer.scalepad.com/reference/patchclientpolicy)
+  - param `path:policy_id`: description added
+  - request field description reworded: `contributors`
+  - `200` response field description reworded: `title`
+  - `403` response description reworded
+- [POST /controlmap/v1/clients/{client_id}/policies/{policy_id}/mappings - Map Policy Relationships](https://developer.scalepad.com/reference/mapentitiestoclientpolicy)
+  - title: “Map Policy to Objectives and Controls” → “Map Policy Relationships”
+  - param description reworded: `path:client_id`, `path:policy_id`
+  - request field added: `control_ids`, `objective_codes`, `objective_ids`
+  - request field description reworded: `control_codes`, `objectives[].codes`, `objectives[].program_name`
+  - summary: “Map Policy to Objectives and Controls” → “Map Policy Relationships”
+  - description: “…controls for a client. In the request body, include…” → “…controls for a client. **Selectors and scope** The client and parent resource in the pat…” (+6 more edits)
+- [POST /controlmap/v1/clients/{client_id}/policies/{policy_id}/mappings/bulk-delete - Remove Policy Mappings](https://developer.scalepad.com/reference/bulkdeleteentitiesfromclientpolicy)
+  - title: “Unmap Policy from Objectives and Controls” → “Remove Policy Mappings”
+  - param description reworded: `path:client_id`, `path:policy_id`
+  - request field added: `control_ids`, `objective_codes`, `objective_ids`
+  - request field description reworded: `control_codes`, `objectives[].codes`, `objectives[].program_name`
+  - summary: “Unmap Policy from Objectives and Controls” → “Remove Policy Mappings”
+  - description: “…in the request body. Send only codes for mappings that…” → “…in the request body. **Selectors and scope** The client and parent resource in the path…” (+4 more edits)
+- [PUT /controlmap/v1/clients/{client_id}/policies/{policy_id}/sections - Create or Update Client Policy Section](https://developer.scalepad.com/reference/upsertclientpolicysection)
+  - title: “Create or Update a policy section” → “Create or Update Client Policy Section”
+  - param `path:policy_id`: description added
+  - request field `id`: now nullable
+  - summary: “Create or Update a policy section” → “Create or Update Client Policy Section”
+  - description: “…JSON). **Create** — omit **`id`**: **`title`** is required; **`description`**…” → “…JSON). **Create** — omit **`id`** or set it to null: **`title`** is required; **`descrip…” (+2 more edits)
+- [DELETE /controlmap/v1/clients/{client_id}/policies/{policy_id}/sections/{section_id} - Delete Client Policy Section](https://developer.scalepad.com/reference/deleteclientpolicysection)
+  - title: “Delete Client's Policy Section” → “Delete Client Policy Section”
+  - summary: “Delete Client's Policy Section” → “Delete Client Policy Section”
+  - description: “Deletes an existing policy section identified by its section ID for the specified client'…” → “Deletes the specified section from…” (+2 more edits)
+- [POST /controlmap/v1/clients/{client_id}/procedures - Create Client Procedure](https://developer.scalepad.com/reference/createclientprocedure)
+  - title: “Create Client's Procedure” → “Create Client Procedure”
+  - request field added: `mappings.control_ids`, `mappings.objective_codes`, `mappings.policy_ids`
+  - request field `mappings.objective_ids`: constraints `maxItems=200` → `minItems=0, maxItems=200`, description reworded
+  - request field description reworded: `mappings`, `mappings.control_codes`, `mappings.objectives[].codes`, `mappings.objectives[].program_name`
+  - summary: “Create Client's Procedure” → “Create Client Procedure”
+- [DELETE /controlmap/v1/clients/{client_id}/procedures/{procedure_id} - Delete Client Procedure](https://developer.scalepad.com/reference/deleteclientprocedure)
+  - title: “Delete Client's Procedure” → “Delete Client Procedure”
+  - summary: “Delete Client's Procedure” → “Delete Client Procedure”
+  - description: “Deletes an existing procedure identified by its procedure ID for the specified client. Th…” → “Deletes the specified procedure from…” (+2 more edits)
+- [GET /controlmap/v1/clients/{client_id}/procedures/{procedure_id} - Get Client Procedure](https://developer.scalepad.com/reference/getclientprocedurebyid)
+  - title: “Get Client's Procedure” → “Get Client Procedure”
+  - summary: “Get Client's Procedure” → “Get Client Procedure”
 - [PATCH /controlmap/v1/clients/{client_id}/procedures/{procedure_id} - Update Client Procedure](https://developer.scalepad.com/reference/patchclientprocedure)
-  - route changed: `None None` → `PATCH /controlmap/v1/clients/{client_id}/procedures/{procedure_id}`
-  - params added: `path:client_id*`, `path:procedure_id*`
-  - request fields added: `approver`, `code`, `contributors`, `data_classification`, `description`, `name` +6 more
-  - responses added: `200`, `400`, `401`, `403`, `404`, `409` +1 more
-- [POST /controlmap/v1/clients/{client_id}/risks/{risk_id}/mappings/bulk-delete - Unmap Risk from Assets, Asset Types, Threats, Vulnerabilities, or Vendors](https://developer.scalepad.com/reference/bulkdeleteentitiesfromclientrisk)
-  - route changed: `None None` → `POST /controlmap/v1/clients/{client_id}/risks/{risk_id}/mappings/bulk-delete`
-  - params added: `path:client_id*`, `path:risk_id*`
-  - request fields added: `action_item_codes`, `asset_codes`, `asset_type_names`, `control_codes`, `objective_codes`, `objective_ids` +3 more
-  - responses added: `204`, `400`, `401`, `404`, `500`
+  - request field description reworded: `contributors`
+  - `200` response field description reworded: `title`
+  - `403` response description reworded
+- [POST /controlmap/v1/clients/{client_id}/procedures/{procedure_id}/mappings - Map Procedure Relationships](https://developer.scalepad.com/reference/mapentitiestoclientprocedure)
+  - title: “Map Procedure to Objectives, Policies, and Controls” → “Map Procedure Relationships”
+  - param description reworded: `path:client_id`, `path:procedure_id`
+  - request field added: `control_ids`, `objective_codes`, `policy_ids`
+  - request field description reworded: `objectives[].codes`, `objectives[].program_name`
+  - summary: “Map Procedure to Objectives, Policies, and Controls” → “Map Procedure Relationships”
+  - description: “…(objectives), policies, and/or controls. In the request body, include…” → “…(objectives), policies, and/or controls. **Selectors and scope** The client and parent r…” (+10 more edits)
+- [POST /controlmap/v1/clients/{client_id}/procedures/{procedure_id}/mappings/bulk-delete - Remove Procedure Mappings](https://developer.scalepad.com/reference/bulkdeleteentitiesfromclientprocedure)
+  - title: “Unmap Procedure from Objectives, Policies, and Controls” → “Remove Procedure Mappings”
+  - param description reworded: `path:client_id`, `path:procedure_id`
+  - request field added: `control_ids`, `objective_codes`, `policy_ids`
+  - request field description reworded: `objectives[].codes`, `objectives[].program_name`
+  - summary: “Unmap Procedure from Objectives, Policies, and Controls” → “Remove Procedure Mappings”
+  - description: “…in the request body. Send only the objective IDs or…” → “…in the request body. **Selectors and scope** The client and parent resource in the path…” (+8 more edits)
+- [GET /controlmap/v1/clients/{client_id}/reports/{report_id}/signed-url - Get Report Download URL](https://developer.scalepad.com/reference/getreportsignedurl-1)
+  - title: “Retrieve a signed URL to download a report” → “Get Report Download URL”
+  - summary: “Retrieve a signed URL to download a report” → “Get Report Download URL”
+  - description: “Returns metadata for a specific report document and a…” → “Returns the report document ID, name,…” (+5 more edits)
+- [GET /controlmap/v1/clients/{client_id}/risk-categories/{risk_category_id} - Get Client Risk Category](https://developer.scalepad.com/reference/getclientriskcategorybyid)
+  - title: “Get Client's Risk Category” → “Get Client Risk Category”
+  - summary: “Get Client's Risk Category” → “Get Client Risk Category”
+- [POST /controlmap/v1/clients/{client_id}/risks - Create Client Risk](https://developer.scalepad.com/reference/createclientrisk)
+  - title: “Create Client's Risk” → “Create Client Risk”
+  - `201` response field `business_impact`: now nullable
+  - `201` response field `created_at`: now nullable
+  - `201` response field `department`: now nullable
+  - `201` response field `description`: now nullable
+  - `201` response field `owner`: type `object` → `oneOf`, description removed
+  - `201` response field `risk_category`: now nullable
+  - `201` response field `treatment`: now nullable
+  - `201` response field `updated_at`: now nullable
+  - summary: “Create Client's Risk” → “Create Client Risk”
+- [GET /controlmap/v1/clients/{client_id}/risks/categories - List Client Risk Categories](https://developer.scalepad.com/reference/listclientriskcategories)
+  - title: “List Client's Risk Categories” → “List Client Risk Categories”
+  - summary: “List Client's Risk Categories” → “List Client Risk Categories”
+  - description: “Retrieves risk categories for the…” → “Returns risk categories for the…”
+- [GET /controlmap/v1/clients/{client_id}/risks/departments - List Client Risk Departments](https://developer.scalepad.com/reference/listclientriskdepartments)
+  - title: “List Client's Risk Departments” → “List Client Risk Departments”
+  - summary: “List Client's Risk Departments” → “List Client Risk Departments”
+  - description: “Retrieves all departments available for…” → “Returns all departments available for…”
+- [DELETE /controlmap/v1/clients/{client_id}/risks/{risk_id} - Delete Client Risk](https://developer.scalepad.com/reference/deleteclientrisk)
+  - title: “Delete Client's Risk” → “Delete Client Risk”
+  - summary: “Delete Client's Risk” → “Delete Client Risk”
+  - description: “Deletes an existing risk identified by…” → “Deletes the risk using the application's existing cleanup rules.” (+1 more edit)
+- [GET /controlmap/v1/clients/{client_id}/risks/{risk_id} - Get Client Risk](https://developer.scalepad.com/reference/02_clientrisk-1)
+  - title: “Get Client's Risk” → “Get Client Risk”
+  - `200` response field `business_impact`: now nullable
+  - `200` response field `created_at`: now nullable
+  - `200` response field `department`: now nullable
+  - `200` response field `description`: now nullable
+  - `200` response field `owner`: type `object` → `oneOf`, description removed
+  - `200` response field `risk_category`: now nullable
+  - `200` response field `treatment`: now nullable
+  - `200` response field `updated_at`: now nullable
+  - summary: “Get Client's Risk” → “Get Client Risk”
+- [PATCH /controlmap/v1/clients/{client_id}/risks/{risk_id} - Partially Update Client Risk](https://developer.scalepad.com/reference/updateclientrisk)
+  - title: “Partially Update Client's Risk” → “Partially Update Client Risk”
+  - `200` response field `business_impact`: now nullable
+  - `200` response field `created_at`: now nullable
+  - `200` response field `department`: now nullable
+  - `200` response field `description`: now nullable
+  - `200` response field `owner`: type `object` → `oneOf`, description removed
+  - `200` response field `risk_category`: now nullable
+  - `200` response field `treatment`: now nullable
+  - `200` response field `updated_at`: now nullable
+  - summary: “Partially Update Client's Risk” → “Partially Update Client Risk”
+- [POST /controlmap/v1/clients/{client_id}/risks/{risk_id}/mappings - Map Risk to Entities](https://developer.scalepad.com/reference/mapentitiestoclientrisk)
+  - title: “Map Risk to Assets, Asset Types, Threats, Vulnerabilities, or Vendors” → “Map Risk to Entities”
+  - param description reworded: `path:client_id`, `path:risk_id`
+  - request field added: `objectives` (+2 nested)
+  - request field description reworded: `asset_type_names`, `control_codes`, `objective_codes`, `objective_ids`
+  - summary: “Map Risk to Assets, Asset Types, Threats, Vulnerabilities,…” → “Map Risk to Entities”
+  - description: “…items for a client. In the request body, include…” → “…items for a client. **Selectors and scope** The client and parent resource in the path d…” (+6 more edits)
+- [POST /controlmap/v1/clients/{client_id}/risks/{risk_id}/mappings/bulk-delete - Unmap Risk from Entities](https://developer.scalepad.com/reference/bulkdeleteentitiesfromclientrisk)
+  - title: “Unmap Risk from Assets, Asset Types, Threats, Vulnerabilities, or Vendors” → “Unmap Risk from Entities”
+  - param description reworded: `path:client_id`, `path:risk_id`
+  - request field added: `objectives` (+2 nested)
+  - request field description reworded: `asset_type_names`, `control_codes`, `objective_codes`, `objective_ids`
+  - summary: “Unmap Risk from Assets, Asset Types, Threats, Vulnerabiliti…” → “Unmap Risk from Entities”
+  - description: “…items for a client. Send IDs or codes for mappings that should be removed. Empty or omit…” → “…items for a client. **Selectors and scope** The client and parent resource in the path d…” (+6 more edits)
+- [POST /controlmap/v1/clients/{client_id}/vendors - Create Client Vendor](https://developer.scalepad.com/reference/03_createclientvendor)
+  - title: “Create Client's Vendor” → “Create Client Vendor”
+  - summary: “Create Client's Vendor” → “Create Client Vendor”
+- [POST /controlmap/v1/clients/{client_id}/vendors/search - Search Client Vendors](https://developer.scalepad.com/reference/01_searchclientvendors)
+  - title: “Search Client's Vendors” → “Search Client Vendors”
+  - request field `cursor`: now nullable
+  - request field `fields`: now nullable
+  - request field `filter`: now nullable
+  - request field `sort`: now nullable
+  - summary: “Search Client's Vendors” → “Search Client Vendors”
+  - description: “Retrieves a paginated list of…” → “Returns a paginated list of…”
+- [DELETE /controlmap/v1/clients/{client_id}/vendors/{vendor_code} - Delete Client Vendor](https://developer.scalepad.com/reference/05_deleteclientvendor)
+  - title: “Delete Client's Vendor” → “Delete Client Vendor”
+  - summary: “Delete Client's Vendor” → “Delete Client Vendor”
+- [GET /controlmap/v1/clients/{client_id}/vendors/{vendor_code} - Get Client Vendor](https://developer.scalepad.com/reference/02_getclientvendor)
+  - title: “Get Client's Vendor” → “Get Client Vendor”
+  - summary: “Get Client's Vendor” → “Get Client Vendor”
+- [PATCH /controlmap/v1/clients/{client_id}/vendors/{vendor_code} - Update Client Vendor](https://developer.scalepad.com/reference/04_updateclientvendor)
+  - title: “Update Client's Vendor” → “Update Client Vendor”
+  - summary: “Update Client's Vendor” → “Update Client Vendor”
+- [GET /controlmap/v1/clients/{client_id}/vendors/{vendor_code}/contacts - List Vendor Contacts](https://developer.scalepad.com/reference/09_listvendorcontacts)
+  - description: “Retrieves vendor contacts with their…” → “Returns vendor contacts with their…”
+- [GET /controlmap/v1/clients/{client_id}/vendors/{vendor_code}/documents - List Vendor Documents](https://developer.scalepad.com/reference/16_getvendordocuments)
+  - description: “Retrieves vendor documents with file…” → “Returns vendor documents with file…”
+- [POST /controlmap/v1/clients/{client_id}/vendors/{vendor_code}/documents - Upload Vendor Document](https://developer.scalepad.com/reference/17_uploadvendordocument)
+  - `413` response field `errors`: description added
+  - `413` response field `errors[].code`: description added
+  - `413` response field `errors[].detail`: description added
+  - `413` response field `errors[].title`: description added
+- [GET /controlmap/v1/clients/{client_id}/vendors/{vendor_code}/links - List Vendor Links](https://developer.scalepad.com/reference/06_listvendorlinks)
+  - description: “Retrieves the names and URLs…” → “Returns the names and URLs…”
+- [POST /controlmap/v1/clients/{client_id}/vendors/{vendor_code}/mappings - Map Vendor Risks and Action Items](https://developer.scalepad.com/reference/mapvendorentitiesforclient)
+  - description: “Links existing risks and action items…” → “Links existing client risks and action items…” (+12 more edits)
+- [POST /controlmap/v1/clients/{client_id}/vendors/{vendor_code}/mappings/bulk-delete - Unmap Vendor Risks and Action Items](https://developer.scalepad.com/reference/unmapvendorentitiesforclient)
+  - description: “…between the vendor and the supplied risks or action items.…” → “…between the vendor and selected client risks or action items.…” (+9 more edits)
+
+### Other
+- [Search Client Action Items](https://developer.scalepad.com/reference/a_actionitem-1)
+  - title: “Search Client's Action Items” → “Search Client Action Items”
+- [Search Client Assessment Questions](https://developer.scalepad.com/reference/assessmentquestionssearchbyclient-1)
+  - title: “Search Client's Assessment Questions” → “Search Client Assessment Questions”
+- [Search Client Controls](https://developer.scalepad.com/reference/opencontrolssearch)
+  - title: “Search Client's Controls” → “Search Client Controls”
+- [Search Client Evidence](https://developer.scalepad.com/reference/01_evidenceapi-1)
+  - title: “List Client's Evidences” → “Search Client Evidence”
+- [Search Client Governance Documents](https://developer.scalepad.com/reference/searchclientgovernance)
+  - title: “Search Client's Governance” → “Search Client Governance Documents”
+- [Search Client Objectives](https://developer.scalepad.com/reference/01_searchclientobjectives)
+  - title: “Search Client's Objectives” → “Search Client Objectives”
+- [Search Client Policies](https://developer.scalepad.com/reference/searchclientpolicies)
+  - title: “Search Client's Policies” → “Search Client Policies”
+- [Search Client Procedures](https://developer.scalepad.com/reference/searchclientprocedures)
+  - title: “Search Client's Procedures” → “Search Client Procedures”
+- [Search Client Reports](https://developer.scalepad.com/reference/01_listclientreports-1)
+  - title: “List Client's Reports” → “Search Client Reports”
+- [Search Client Risks](https://developer.scalepad.com/reference/01_listclientsrisk-1)
+  - title: “Search Client's Risks” → “Search Client Risks”
+
+### Quoter API
+- [POST /v1/quotes - Create Quote](https://developer.scalepad.com/reference/createquote)
+  - request field added: `custom_fields` (+11 nested)
+  - `201` response field added: `custom_fields.quote_acceptance[].options`, `custom_fields.quote_acceptance[].required`, `custom_fields.quote_acceptance[].type`, `custom_fields.quote_creation[].options`, `custom_fields.quote_creation[].required`, `custom_fields.quote_creation[].type`
+  - `201` response field `custom_fields.quote_acceptance[].value`: now nullable, description reworded
+  - `201` response field `custom_fields.quote_creation[].value`: now nullable, description reworded
+  - `201` response field `sections[].line_items[].integration.name`: enum values added `autotask`, description reworded
+  - `201` response field `sections[].line_items[].totals.annual.discounted_subtotal_decimal`: description added
+  - `201` response field `sections[].line_items[].totals.annual.subtotal_decimal`: description added
+  - `201` response field `sections[].line_items[].totals.monthly.discounted_subtotal_decimal`: description added
+  - `201` response field `sections[].line_items[].totals.monthly.subtotal_decimal`: description added
+  - `201` response field `sections[].line_items[].totals.one_time.discounted_subtotal_decimal`: description added
+  - `201` response field `sections[].line_items[].totals.one_time.subtotal_decimal`: description added
+  - `201` response field `sections[].line_items[].totals.quarterly.discounted_subtotal_decimal`: description added
+  - `201` response field `sections[].line_items[].totals.quarterly.subtotal_decimal`: description added
+  - `201` response field `sections[].line_items[].totals.semi_annual.discounted_subtotal_decimal`: description added
+  - `201` response field `sections[].line_items[].totals.semi_annual.subtotal_decimal`: description added
+  - `201` response field `sections[].line_items[].totals.upfront.discounted_subtotal_decimal`: description added
+  - `201` response field `sections[].line_items[].totals.upfront.subtotal_decimal`: description added
+  - `201` response field description reworded: `sections[].line_items[].unit_margin_percentage`
+  - `201` response description reworded
+- [PATCH /v1/quotes/{quote_id} - Patch Quote](https://developer.scalepad.com/reference/patchquote)
+  - request field added: `custom_fields` (+11 nested)
+  - request field `integration.name`: enum values added `autotask`
+- [POST /v1/quotes/{quote_id}/publish - Publish Quote](https://developer.scalepad.com/reference/publishquote)
+  - `422` response description reworded
+  - description: “…it was left unset. Response body matches `GET…” → “…it was left unset. Totals and taxes are recalculated from the Quote's current Line Items…”
+- [POST /v1/quotes/{quote_id}/sections - Create Quote Sections](https://developer.scalepad.com/reference/createquotesections)
+  - `201` response field added: `custom_fields.quote_acceptance[].options`, `custom_fields.quote_acceptance[].required`, `custom_fields.quote_acceptance[].type`, `custom_fields.quote_creation[].options`, `custom_fields.quote_creation[].required`, `custom_fields.quote_creation[].type`
+  - `201` response field `custom_fields.quote_acceptance[].value`: now nullable, description reworded
+  - `201` response field `custom_fields.quote_creation[].value`: now nullable, description reworded
+  - `201` response field `sections[].line_items[].integration.name`: enum values added `autotask`, description reworded
+  - `201` response field `sections[].line_items[].totals.annual.discounted_subtotal_decimal`: description added
+  - `201` response field `sections[].line_items[].totals.annual.subtotal_decimal`: description added
+  - `201` response field `sections[].line_items[].totals.monthly.discounted_subtotal_decimal`: description added
+  - `201` response field `sections[].line_items[].totals.monthly.subtotal_decimal`: description added
+  - `201` response field `sections[].line_items[].totals.one_time.discounted_subtotal_decimal`: description added
+  - `201` response field `sections[].line_items[].totals.one_time.subtotal_decimal`: description added
+  - `201` response field `sections[].line_items[].totals.quarterly.discounted_subtotal_decimal`: description added
+  - `201` response field `sections[].line_items[].totals.quarterly.subtotal_decimal`: description added
+  - `201` response field `sections[].line_items[].totals.semi_annual.discounted_subtotal_decimal`: description added
+  - `201` response field `sections[].line_items[].totals.semi_annual.subtotal_decimal`: description added
+  - `201` response field `sections[].line_items[].totals.upfront.discounted_subtotal_decimal`: description added
+  - `201` response field `sections[].line_items[].totals.upfront.subtotal_decimal`: description added
+  - `201` response field description reworded: `sections[].line_items[].unit_margin_percentage`
+- [POST /v1/quotes/{quote_id}/sections/{section_id}/line-items - Create Quote Line Items](https://developer.scalepad.com/reference/createquotelineitems)
+  - request field added: `[].optional`, `[].optional_selected`
+  - `201` response field added: `custom_fields.quote_acceptance[].options`, `custom_fields.quote_acceptance[].required`, `custom_fields.quote_acceptance[].type`, `custom_fields.quote_creation[].options`, `custom_fields.quote_creation[].required`, `custom_fields.quote_creation[].type`
+  - `201` response field `custom_fields.quote_acceptance[].value`: now nullable, description reworded
+  - `201` response field `custom_fields.quote_creation[].value`: now nullable, description reworded
+  - `201` response field `sections[].line_items[].integration.name`: enum values added `autotask`, description reworded
+  - `201` response field `sections[].line_items[].totals.annual.discounted_subtotal_decimal`: description added
+  - `201` response field `sections[].line_items[].totals.annual.subtotal_decimal`: description added
+  - `201` response field `sections[].line_items[].totals.monthly.discounted_subtotal_decimal`: description added
+  - `201` response field `sections[].line_items[].totals.monthly.subtotal_decimal`: description added
+  - `201` response field `sections[].line_items[].totals.one_time.discounted_subtotal_decimal`: description added
+  - `201` response field `sections[].line_items[].totals.one_time.subtotal_decimal`: description added
+  - `201` response field `sections[].line_items[].totals.quarterly.discounted_subtotal_decimal`: description added
+  - `201` response field `sections[].line_items[].totals.quarterly.subtotal_decimal`: description added
+  - `201` response field `sections[].line_items[].totals.semi_annual.discounted_subtotal_decimal`: description added
+  - `201` response field `sections[].line_items[].totals.semi_annual.subtotal_decimal`: description added
+  - `201` response field `sections[].line_items[].totals.upfront.discounted_subtotal_decimal`: description added
+  - `201` response field `sections[].line_items[].totals.upfront.subtotal_decimal`: description added
+  - `201` response field description reworded: `sections[].line_items[].unit_margin_percentage`
+- [PATCH /v1/quotes/{quote_id}/sections/{section_id}/line-items/{line_item_id} - Patch Quote Line Item](https://developer.scalepad.com/reference/patchquotesectionlineitem)
+  - request field added: `optional`, `optional_selected`
+  - request field `integration.name`: enum values added `autotask`
+  - request field description reworded: `integration`, `quantity_decimal`, `unit_price_decimal`
+  - `422` response description reworded
+- [POST /v1/quotes/{quote_id}/send - Send Quote](https://developer.scalepad.com/reference/sendquote)
+  - `202` response field added: `custom_fields.quote_acceptance[].options`, `custom_fields.quote_acceptance[].required`, `custom_fields.quote_acceptance[].type`, `custom_fields.quote_creation[].options`, `custom_fields.quote_creation[].required`, `custom_fields.quote_creation[].type`
+  - `202` response field `custom_fields.quote_acceptance[].value`: now nullable, description reworded
+  - `202` response field `custom_fields.quote_creation[].value`: now nullable, description reworded
+  - `202` response field `sections[].line_items[].integration.name`: enum values added `autotask`, description reworded
+  - `202` response field `sections[].line_items[].totals.annual.discounted_subtotal_decimal`: description added
+  - `202` response field `sections[].line_items[].totals.annual.subtotal_decimal`: description added
+  - `202` response field `sections[].line_items[].totals.monthly.discounted_subtotal_decimal`: description added
+  - `202` response field `sections[].line_items[].totals.monthly.subtotal_decimal`: description added
+  - `202` response field `sections[].line_items[].totals.one_time.discounted_subtotal_decimal`: description added
+  - `202` response field `sections[].line_items[].totals.one_time.subtotal_decimal`: description added
+  - `202` response field `sections[].line_items[].totals.quarterly.discounted_subtotal_decimal`: description added
+  - `202` response field `sections[].line_items[].totals.quarterly.subtotal_decimal`: description added
+  - `202` response field `sections[].line_items[].totals.semi_annual.discounted_subtotal_decimal`: description added
+  - `202` response field `sections[].line_items[].totals.semi_annual.subtotal_decimal`: description added
+  - `202` response field `sections[].line_items[].totals.upfront.discounted_subtotal_decimal`: description added
+  - `202` response field `sections[].line_items[].totals.upfront.subtotal_decimal`: description added
+  - `202` response field description reworded: `sections[].line_items[].unit_margin_percentage`
